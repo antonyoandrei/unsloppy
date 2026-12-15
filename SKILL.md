@@ -1,6 +1,6 @@
 ---
 name: unsloppy
-description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, motion design, unnecessary animation, audio, 3D, and interactive experiences.
+description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, motion design, unnecessary animation, interactive graphics, data visualization, GIF export, audio, 3D, and interactive experiences.
 ---
 # unsloppy
 
@@ -24,6 +24,8 @@ For UI work, apply [motion judgment](references/art.md) to existing effects and 
 - **Animate or keep** when movement makes a change easier to follow, preserves orientation or responds directly to a gesture. Repair a useful transition that misses its target.
 - **Simplify** when one cue does the job. Keep the useful part and cut competing motion, extra travel and delays.
 - **Remove or skip** when the task is equally clear without movement. Keep focus, state, feedback and access intact.
+
+Use the [implementation guide](references/motion.md) for the relevant task. For layered effects, inspect active properties, delayed controls and loops with `auditMotion()` from the [transition script](scripts/audit-transition.js) or equivalent observations. Test a new input before the old effect finishes. A previous callback must never overwrite the new state.
 
 Apply the decision within scope. Preserve explicitly requested behavior. Repeat the action at working speed, interrupt it and verify the result with reduced motion. A smooth effect can still waste time. Report significant decisions through their effect on the task.
 
@@ -51,8 +53,8 @@ Run this even when the brief only says “apply unsloppy”, “polish this page
 - Websites, apps, dashboards, navigation, or Figma — [Interfaces](references/interfaces.md) and [Editing](references/editing.md).
 - Public pages, portfolios, SEO, AEO, or GEO — [Discovery](references/discovery.md). Make each page directly accessible and support its claims. Preserve access controls and indexing policies for private apps.
 - Dynamic lists, filters, resizing, footers, or scrollbars — [Layout stability](references/stability.md). Prevent avoidable movement first. Respect reduced motion.
-- Storyboards, product demos, voice, captions, or editing — [Video direction](references/video.md).
-- Imagery, mascots, animation, games, or 3D — [Art and motion](references/art.md).
+- Storyboards, product demos, voice, captions, or editing — [Video direction](references/video.md). For timed diagrams, animation assets and GIFs, use [directed video and loops](references/motion.md).
+- Imagery, mascots, animation, games, or 3D — [Art and motion](references/art.md). For editors, canvas or spatial views, check [drawing and input](references/motion.md).
 - Optional integrations and sources — [Tools](references/tools.md). Use only what the task needs. Check availability before relying on an external service.
 
 ## Keep related screens consistent

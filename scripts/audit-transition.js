@@ -155,3 +155,46 @@ async function auditReturn({ act, photo, destination, flight = photo, duration =
   else status = 'landed'
   return { status, gap, peak, reduced, times, samples }
 }
+
+// Observe browser-managed effects without changing playback or reading page copy.
+function auditMotion(selector) {
+  const roots = selector === undefined ? [document.documentElement] : document.querySelectorAll(selector)
+  if (roots.length !== 1) throw Error('Choose a unique motion region.')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const targets = new Map(), owners = new Map(), issues = []
+  const metadata = new Set(['offset', 'computedOffset', 'easing', 'composite'])
+  const spatial = /^(transform|translate|scale|rotate|perspective|offsetDistance|clipPath|width|height|top|left|right|bottom|inset|margin|padding|blockSize|inlineSize|gridTemplate)/
+  let count = 0
+  for (const animation of roots[0].getAnimations({ subtree: true })) {
+    const effect = animation.effect
+    const node = effect?.target
+    if (!node || animation.playState !== 'running' || animation.playbackRate === 0) continue
+    const timing = effect.getComputedTiming()
+    if (!targets.has(node)) targets.set(node, targets.size)
+    const id = targets.get(node)
+    const pseudo = effect.pseudoElement || ''
+    const keys = new Set(effect.getKeyframes().flatMap(frame =>
+      Object.keys(frame).filter(key => !metadata.has(key))))
+    const info = { target: id, tag: node.localName, pseudo, properties: [...keys] }
+    count++
+    if (timing.iterations === Infinity) issues.push({ ...info, issue: 'continuous' })
+    // Fill backwards can apply an invisible frame before the active interval.
+    if (typeof timing.localTime === 'number' && timing.localTime < timing.delay) {
+      if (keys.has('opacity') && Number(getComputedStyle(node, pseudo || null).opacity) === 0)
+        issues.push({ ...info, issue: 'delayed-hidden', containsFocus: !pseudo && node.matches(':focus-within') })
+      continue
+    }
+    if (timing.progress == null) continue
+    if (reduced && timing.activeDuration > 1 && info.properties.some(key => spatial.test(key)))
+      issues.push({ ...info, issue: 'review-reduced-motion' })
+    for (const property of keys) {
+      const key = JSON.stringify([id, pseudo, property])
+      if (owners.get(key) === 1) issues.push({ target: id, pseudo, property, issue: 'shared-property' })
+      owners.set(key, (owners.get(key) || 0) + 1)
+    }
+  }
+  // IDs index this call's element array. Keep DOM references out of serialized reports.
+  const report = { reduced, count, issues }
+  Object.defineProperty(report, 'targets', { value: [...targets.keys()] })
+  return report
+}

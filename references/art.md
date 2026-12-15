@@ -29,6 +29,8 @@ When a shared return is warranted, follow the [return checks](transitions.md). I
 
 ### Verify the choice
 
+Use the relevant [implementation checks](motion.md) for input, changing values, timelines and graphics. Keep the task usable when the animation library is missing or still loading.
+
 - For retained motion, inspect the start, midpoint, handoff and settled state. Keep one owner per property. Match path, duration and easing in both directions. Interrupt from the visible value. Start with CSS and the project's existing timing. For size changes without an established timing, try 240 ms with symmetric ease-in-out and check the actual task.
 - For simplification, verify the remaining cue still explains the change and the removed layers are gone on every entry path. For removal, check that completion, focus restoration, dismissal and input no longer depend on an animation event or timer. Remove dead styles, listeners and timers belonging only to that effect.
 - Check keyboard, touch and reduced motion. Keep the final state readable without travel. Separate design judgment from measured facts. Report the meaningful before and after, including any regression you could not verify.

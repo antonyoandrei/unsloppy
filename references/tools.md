@@ -1,6 +1,6 @@
 # Tools and sources
 
-Prefer existing project tools. Check availability, permission, cost, and compatibility before adding dependencies. Linked software is optional and is not bundled.
+Prefer existing project tools. Check availability, permission, cost, and compatibility before adding dependencies. Linked software is optional and is not bundled. For animation, editing surfaces, 3D, diagrams and loops, [choose a technique by task](motion.md).
 
 1. [affectui](https://github.com/flohoeller/affectui) — Show agent states and obtain approval before external actions.
 2. [codex](https://github.com/openai/codex) — Inspect the repository and verify the change.

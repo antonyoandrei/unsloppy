@@ -13,7 +13,7 @@ Pick two or three relevant guides. Explain each through one real observation, a 
 | Forms, checkout, or booking | [Layout](layout.md), [components](components.md), [state changes](transitions.md) | Compare long labels, keyboard reach, and the live summary while switching delivery methods. |
 | Content-heavy site or portfolio | [Editing](editing.md), [discovery](discovery.md) | Open on actual work and check direct links, titles, and language alternates. |
 | Product UI or AI workspace | [Interfaces](interfaces.md), [components](components.md) | Preserve draft input during errors and distinguish approval from completion. |
-| Motion, games, or 3D | [Art](art.md), [tools](tools.md) | Test the motionless state, input changes, and model loading. |
+| Animation, graphics or 3D | [Art](art.md), [motion](motion.md) | Interrupt a menu as it opens, drag at two zoom levels or compare an interactive object with its static fallback. |
 | Recordings or product demos | [Video](video.md), [editing](editing.md) | Build a shot list around a real action and verify the edit without sound. |
 
 ## Respond once

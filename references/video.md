@@ -16,6 +16,7 @@ Build a shot list with in and out points, action, framing, sound, and transition
 Adapt timing to the material. For vertical delivery, recompose the scene and enlarge the relevant detail. Keep the control that explains the result in frame.
 
 ## Reproducible production
+For a coded explainer, vector player or GIF, follow the [format checks](motion.md).
 - Review a full-size keyframe before rendering. Lock aspect ratio, frame rate, and duration. Convert absolute timestamps to rounded frame positions and keep intervals separate except for intentional transitions.
 - In Remotion derive state from the frame, separate data from composition, and test long inputs. In HyperFrames compose static HTML first, then drive animation from one seekable clock. Avoid timers, per-frame network requests, and unseeded randomness. Load fonts and media before capture.
 - For generated footage, preserve subject, light, axis, and scale across shots. Specify one action and one camera move per take. If a critical object changes, trim, regenerate, or replace the shot with verified footage. Add exact text in post.

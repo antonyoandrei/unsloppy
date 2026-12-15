@@ -252,3 +252,51 @@ test('Return probe honors reduced motion and refuses ambiguous thumbnails', asyn
   await page.locator('#duplicate').evaluate(el => el.remove())
   assert.equal(await page.evaluate(async () => (await check('instant')).status), 'reduced')
 })
+
+async function motionPage(t) {
+  const page = await browser.newPage({ reducedMotion: 'no-preference' })
+  t.after(() => page.close())
+  await page.setContent('<main><button>Open</button><button>Close</button></main><aside></aside>')
+  await page.addScriptTag({ path: resolve('scripts/audit-transition.js') })
+  return page
+}
+
+test('Motion inventory isolates active owners and leaves playback intact', async t => {
+  const page = await motionPage(t)
+  const report = await page.evaluate(async () => {
+    const [a, b] = document.querySelectorAll('button')
+    const play = node => node.animate({ transform: ['none', 'translateX(10px)'] }, 5000)
+    const effects = [play(a), play(a), play(b), play(document.querySelector('aside'))]
+    await Promise.all(effects.map(animation => animation.ready))
+    const result = auditMotion('main')
+    return { result, target: result.targets[result.issues[0].target] === a,
+      running: effects.every(animation => animation.playState === 'running') }
+  })
+  assert.equal(report.result.count, 3)
+  assert.deepEqual(report.result.issues.map(i => [i.issue, i.property]), [['shared-property', 'transform']])
+  assert.ok(report.target && report.running)
+  assert.ok(!('targets' in report.result))
+  await assert.rejects(page.evaluate(() => auditMotion('button')), /unique motion region/)
+})
+
+test('Motion inventory distinguishes delayed content, endless travel and paused effects', async t => {
+  const page = await motionPage(t)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const results = await page.evaluate(async () => {
+    const [a, b] = document.querySelectorAll('button')
+    a.focus()
+    const reveal = a.animate({ opacity: [0, 1] }, { delay: 5000, duration: 200, fill: 'backwards' })
+    const loop = b.animate({ translate: ['0 0', '8px 0'] }, { iterations: Infinity, duration: 600 })
+    const paused = b.animate({ translate: ['0 0', '2px 0'] }, 5000)
+    paused.pause()
+    await Promise.all([reveal.ready, loop.ready, paused.ready])
+    const during = auditMotion()
+    reveal.cancel()
+    loop.cancel()
+    return [during, auditMotion()]
+  })
+  assert.equal(results[0].issues.find(i => i.issue === 'delayed-hidden').containsFocus, true)
+  assert.deepEqual(results[0].issues.map(i => i.issue).sort(),
+    ['continuous', 'delayed-hidden', 'review-reduced-motion'])
+  assert.deepEqual(results[1], { reduced: true, count: 0, issues: [] })
+})

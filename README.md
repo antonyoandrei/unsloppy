@@ -60,7 +60,7 @@ The installable package includes the guides, examples, and three diagnostic scri
 | Direction and copy | [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
 | Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) · [State changes](references/transitions.md) |
 | Public websites | [SEO, GEO, and AEO](references/discovery.md) |
-| Production | [Video](references/video.md) · [Art and motion](references/art.md) |
+| Motion and production | [Art direction](references/art.md) · [Interactive motion, drawing and loops](references/motion.md) · [Video](references/video.md) |
 | Optional integrations | [Tools and sources](references/tools.md) |
 
 </details>
@@ -83,6 +83,8 @@ auditPage({ publicPage: false })
 Use `aligned` to compare two visible elements that should share the same left and right edges, even across different parents. For example, `auditLayout({ aligned: [[".fields", ".actions"]] })` checks the field group against its action row.
 
 Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. For a change inside a dialog, use [audit-transition.js](scripts/audit-transition.js) and the [frame sampling guide](references/transitions.md) to compare the live region, its neighbors, and the scroll area in both directions. For a photo that opens into a detail view, [check the return](references/transitions.md) with auditReturn(). It measures how closely the moving image meets its thumbnail and catches a snap after the dialog disappears.
+
+While an effect is running, use `auditMotion()` from the same script to find competing properties, delayed reveals, continuous loops and travel under reduced motion. The [motion guide](references/motion.md) explains how to check each finding before changing anything.
 
 The diagnostic scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
 
