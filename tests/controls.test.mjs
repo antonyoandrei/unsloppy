@@ -23,7 +23,7 @@ async function fixture(t, width = 390) {
 }
 
 for (const width of [320, 390, 493, 512, 520, 768, 1440]) {
-  test('Controles, foco y carga a ' + width + ' px', async t => {
+  test('Controls, focus, and loading at ' + width + ' px', async t => {
     const page = await fixture(t, width)
     await page.keyboard.press('Tab')
     assert.equal(await page.locator('input:focus-visible').count(), 1)
@@ -40,7 +40,7 @@ for (const width of [320, 390, 493, 512, 520, 768, 1440]) {
     })
     assert.deepEqual(result.issues, [])
     assert.ok(result.gap <= 1)
-    const submit = page.getByRole('button', { name: 'Guardar cambios' })
+    const submit = page.getByRole('button', { name: 'Save changes' })
     const before = await submit.boundingBox()
     await submit.evaluate(el => el.setAttribute('aria-busy', 'true'))
     assert.deepEqual(await submit.boundingBox(), before)
@@ -49,10 +49,10 @@ for (const width of [320, 390, 493, 512, 520, 768, 1440]) {
   })
 }
 
-test('Etiquetas largas y texto ampliado dentro de un panel', async t => {
+test('Long labels and enlarged text inside a panel', async t => {
   const page = await fixture(t, 1440)
   await page.evaluate(() => {
-    document.querySelector('label').firstChild.textContent = 'Título completo que se mostrará en la pantalla de reproducción'
+    document.querySelector('label').firstChild.textContent = 'Full track title as it will appear on the playback screen'
     document.querySelector('main').style.maxWidth = '640px'
   })
   const tops = await page.locator('input,select').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().top))
@@ -64,20 +64,20 @@ test('Etiquetas largas y texto ampliado dentro de un panel', async t => {
   assert.equal(await page.evaluate(() => document.querySelector('main').scrollWidth <= 320), true)
 })
 
-test('Semántica de la vista privada y política de indexación', async t => {
+test('Private view semantics and indexing policy', async t => {
   const page = await fixture(t)
   assert.deepEqual(await page.evaluate(() => auditPage({ publicPage: false })), [])
   assert.deepEqual(await page.evaluate(() => auditPage().map(i => i.issue)),
     ['canonical', 'description', 'review-noindex'])
 })
 
-test('Ruta pública, metadatos y defectos de marcado', async t => {
+test('Public route, metadata, and markup issues', async t => {
   const page = await fixture(t)
-  await page.setContent('<!doctype html><html lang="es"><head><title>Obra</title><link rel="canonical" href="https://example.org/obra"><meta name="description" content="Ficha de obra"></head><body><main><h1>Obra</h1></main></body></html>')
+  await page.setContent('<!doctype html><html lang="en"><head><title>Work</title><link rel="canonical" href="https://example.org/work"><meta name="description" content="Project details"></head><body><main><h1>Work</h1></main></body></html>')
   await page.addScriptTag({ path: resolve('scripts/audit-page.js') })
   assert.deepEqual(await page.evaluate(() => auditPage()), [])
   const found = await page.evaluate(() => {
-    document.querySelector('main').innerHTML += '<h3 id="a">Ficha</h3><input id="a"><button></button>'
+    document.querySelector('main').innerHTML += '<h3 id="a">Details</h3><input id="a"><button></button>'
     const data = document.createElement('script')
     data.type = 'application/ld+json'
     data.textContent = '{'
@@ -87,14 +87,14 @@ test('Ruta pública, metadatos y defectos de marcado', async t => {
   assert.deepEqual(found, ['heading-gap','duplicate-or-empty-id','field-name','control-name','invalid-jsonld'])
 })
 
-test('Detecta desbordamiento, desnivel, hueco y fuente pequeña', async t => {
+test('Detects overflow, unequal heights, gaps, and small text', async t => {
   const page = await fixture(t)
   await page.addStyleTag({ content: 'body{width:120vw}.track input{width:60%;height:90px;font-size:12px}' })
   const found = await page.evaluate(() => auditLayout({ peers: ['input,select'], fill: ['input'] }).map(i => i.issue))
   assert.deepEqual(found, ['overflow','height','edges','small-editable'])
 })
 
-test('Todos los enlaces locales de las guías existen', () => {
+test('All local guide links resolve', () => {
   function verify(file, visited = new Set()) {
     if (visited.has(file)) return
     visited.add(file)
@@ -109,20 +109,20 @@ test('Todos los enlaces locales de las guías existen', () => {
   verify(resolve('README.md'))
 })
 
-test('El pie sigue al contenido sin variar el ancho útil', async t => {
+test('Footer follows content without changing usable width', async t => {
   const page = await fixture(t)
-  const recipe = readFileSync('references/estabilidad.md', 'utf8')
+  const recipe = readFileSync('references/stability.md', 'utf8')
   const [base, box, script] = [...recipe.matchAll(/```(?:css|js)\r?\n([\s\S]*?)```/g)].map(m => m[1])
   page.setDefaultTimeout(2500)
   await page.setContent('<!doctype html><style>' + base + box + 'header,footer{height:50px}</style>' +
-    '<header></header><main><div class="variable"><div class="contenido"></div></div></main><footer></footer>')
-  await page.addScriptTag({ content: script + '\nconst limpiar = estabilizar(document.querySelector(".variable"))' })
+    '<header></header><main><div class="variable"><div class="content"></div></div></main><footer></footer>')
+  await page.addScriptTag({ content: script + '\nconst cleanup = stabilize(document.querySelector(".variable"))' })
   const snapshot = () => page.evaluate(() => [
     document.querySelector('footer').offsetTop, document.documentElement.clientWidth
   ])
   const [initial, width] = await snapshot()
   assert.equal(initial, 750)
-  const resize = height => page.locator('.contenido').evaluate((el, h) => { el.style.height = h + 'px' }, height)
+  const resize = height => page.locator('.content').evaluate((el, h) => { el.style.height = h + 'px' }, height)
   // Wait for ResizeObserver delivery before sampling the animated geometry.
   const settle = () => page.evaluate(async () => {
     await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
@@ -135,7 +135,7 @@ test('El pie sigue al contenido sin variar el ancho útil', async t => {
   await settle()
   assert.deepEqual(await snapshot(), [1150, width])
   const interrupted = await page.evaluate(async () => {
-    const content = document.querySelector('.contenido')
+    const content = document.querySelector('.content')
     content.style.height = '0px'
     await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
     const animation = document.querySelector('.variable').getAnimations()[0]
@@ -153,5 +153,5 @@ test('El pie sigue al contenido sin variar el ancho útil', async t => {
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
   assert.deepEqual(await snapshot(), [1250, width])
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
-  await page.evaluate(() => limpiar())
+  await page.evaluate(() => cleanup())
 })

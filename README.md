@@ -1,51 +1,63 @@
 # unsloppy
 
-Skill de Antonyo Andrei para Codex. Empieza por lo que la persona viene a hacer y elimina lo que se interpone. Aplica ese criterio al contenido, a los componentes y a la forma de comprobar el resultado.
+A Codex skill by Antonyo Andrei for designing interfaces, editing copy, and directing product videos. Start with what the viewer needs to see or do. Remove what gets in the way.
 
-**Versión 1.0.0 · Uso personal gratuito · [Licencia](LICENSE)**
+**Version 1.1.0 · Free for personal use · [License](LICENSE)**
 
-## Un ejemplo
+## Install with your agent
 
-Una web de reservas abre con «Reservas / Reserva tu cita / Selecciona una fecha para reservar tu cita». El calendario aparece al hacer scroll.
+Copy this repository’s URL and send one message to your coding agent. Replace the placeholder with the link.
 
-Con unsloppy, la primera pantalla muestra «Elige fecha», la disponibilidad y la zona horaria. Al cambiar de mes, las flechas se mantienen bajo el dedo. Un mensaje de error queda asociado al campo. Antes de confirmar se ven el precio, la duración y las condiciones.
+> Install unsloppy from <repository URL> for this agent using INSTALL.md. Verify it and show me how it fits my current project.
 
-## Instalación local
+[Agent installation instructions](INSTALL.md) cover Codex, Claude Code, and compatible local agents. The agent needs read access to the repository and permission to write its personal skills folder. A bare link may only open a preview. Private repositories require access. No public hosting, API keys, or third-party plugins are required.
 
-Descomprime el paquete y coloca la carpeta que contiene SKILL.md en el directorio de skills de Codex. Si tienes configurado CODEX_HOME, usa su subcarpeta skills. Reinicia Codex y escribe $unsloppy en una conversación nueva.
+After installation, expect two or three suggestions based on your current work, each with a prompt you can use immediately. For instance, a checkout project might get a small-screen form check and a test for a jumping order summary. A video project might get a shot list and a silent-playback review. These are guides within one skill.
 
-| Sistema | Ruta final |
+## An example
+
+A booking page opens with “Bookings / Book your appointment / Select a date to book your appointment.” The calendar sits below the fold.
+
+With unsloppy, the first screen shows “Choose a date,” available times, and the time zone. Switching months keeps the arrows under your thumb. Errors stay attached to their fields. Duration, price, and cancellation terms appear before confirmation.
+
+## Manual installation
+
+Extract the ZIP. Copy the packaged unsloppy directory into the personal skills folder for your agent. If Codex already has a working installation under CODEX_HOME/skills, keep that location and avoid duplicate copies. Open a new session or restart the agent if needed.
+
+| Agent | Personal location | Try it |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | ~/.agents/skills/unsloppy/SKILL.md | $unsloppy |
+| [Claude Code](https://code.claude.com/docs/en/skills) | ~/.claude/skills/unsloppy/SKILL.md | /unsloppy |
+
+On Windows, ~ is your user profile. For other agents, check their documented personal skill directory.
+
+The installable package includes the guides, examples, and two diagnostic scripts. The skill itself requires no Node installation or plugins. Individual production tasks may require project-specific tools.
+
+## Try it
+
+> $unsloppy Review only the checkout HTML and CSS. Preserve event handlers and logic. Test long labels, loading states, and a narrow container.
+
+> $unsloppy Audit the English and Spanish portfolio pages. Check that each project has a shareable URL, a clear answer, and consistent metadata. Separate local findings from checks that need production access.
+
+> $unsloppy Direct a 15-second vertical demo using these screenshots. Open with the result, keep the gesture that explains it, and check silent playback.
+
+## Guides
+
+[SKILL.md](SKILL.md) selects the guides for each task.
+
+| Task | References |
 | --- | --- |
-| Windows | %USERPROFILE%\.codex\skills\unsloppy\SKILL.md |
-| macOS y Linux | ~/.codex/skills/unsloppy/SKILL.md |
+| Direction and copy | [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
+| Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) |
+| Public websites | [SEO, GEO, and AEO](references/discovery.md) |
+| Production | [Video](references/video.md) · [Art and motion](references/art.md) |
+| Optional integrations | [Tools and sources](references/tools.md) |
 
-El paquete de uso incluye las guías, los ejemplos y los dos scripts de diagnóstico. No requiere instalar Node ni un plugin. Las herramientas de producción dependen del proyecto concreto.
+## Local checks
 
-## Pruébala con un encargo
+Open the [sample form](assets/controls.html) in a browser. Its [CSS](assets/controls.css) responds to container width. The example does not save data.
 
-> $unsloppy Revisa solo el HTML y el CSS del checkout. Conserva eventos y lógica. Prueba una etiqueta larga, el estado de carga y el formulario dentro de una columna estrecha.
-
-> $unsloppy Audita el portfolio en español e inglés. Comprueba que cada proyecto tenga una URL compartible, una respuesta útil y metadatos coherentes. Separa los hallazgos observados de lo que requiera verificar producción.
-
-> $unsloppy Dirige una demo vertical de 15 segundos con mis capturas. Abre con el resultado, conserva el gesto que lo explica y verifica la lectura sin sonido.
-
-## Qué consulta Codex
-
-[SKILL.md](SKILL.md) selecciona las guías según el encargo.
-
-| Trabajo | Referencias |
-| --- | --- |
-| Dirección y texto | [Interfaces](references/interfaces.md) · [Edición](references/edicion.md) |
-| Implementación | [Semántica](references/componentes.md) · [Distribución](references/distribucion.md) · [Estabilidad](references/estabilidad.md) |
-| Web pública | [SEO, GEO y AEO](references/descubrimiento.md) |
-| Audiovisual | [Dirección de vídeo](references/video.md) · [Arte y movimiento](references/arte.md) |
-| Integraciones opcionales | [Fuentes y herramientas](references/herramientas.md) |
-
-## Comprobaciones locales
-
-Abre el [formulario de referencia](assets/controls.html) en un navegador. Su [CSS](assets/controls.css) responde al ancho del contenedor. Es una muestra estática sin persistencia.
-
-Los scripts opcionales se ejecutan en el contexto de la página de prueba. Lee y carga [audit-layout.js](scripts/audit-layout.js) y [audit-page.js](scripts/audit-page.js) en las herramientas de desarrollo de una página propia. Después usa selectores del proyecto.
+Review [audit-layout.js](scripts/audit-layout.js) and [audit-page.js](scripts/audit-page.js), then load them in the developer console of your own test page. Pass selectors that match your project.
 
 ```js
 auditLayout({
@@ -55,8 +67,8 @@ auditLayout({
 auditPage({ publicPage: false })
 ```
 
-Cada selector de peers identifica controles que deberían medir lo mismo de alto. Cada selector de fill identifica elementos que deben llenar el interior del padre directo. Usa auditPage() sin argumentos para incluir señales de indexación pública. Las comprobaciones leen el DOM local. No envían datos. Un resultado vacío solo cubre los criterios automatizados. Comprueba también el árbol accesible, el teclado real, el HTML inicial y las respuestas del servidor.
+Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. Both scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
 
-## Autoría
+## Ownership
 
-© 2026 Antonyo Andrei. Código visible bajo [licencia personal](LICENSE). No se autoriza su redistribución, reventa ni uso profesional o comercial por terceros. Para consultar otros usos, escribe a hello@antonyoandrei.com.
+© 2026 Antonyo Andrei. Source available under a [personal use license](LICENSE). Redistribution, resale, and third-party professional or commercial use are prohibited. For other uses, contact hello@antonyoandrei.com.

@@ -1,12 +1,12 @@
-# Mantenimiento local
+# Local development
 
-El repositorio contiene una skill y sus pruebas. Para validar el código desde la raíz usa Node.js 22 o posterior con Chrome instalado. CHROME_PATH permite indicar otro ejecutable de Chromium.
+The repository contains the skill and its browser tests. Use Node.js 22 or later with Chrome installed. Set CHROME_PATH to use a different Chromium executable.
 
 ```sh
 npm ci --ignore-scripts
 npm test
 ```
 
-Las pruebas usan Chrome sin interfaz. Comprueban la semántica, los estados de carga, los nombres accesibles, la estabilidad, la detección de errores intencionados y el ejemplo bajo distintos anchos. Prueba aparte un teléfono real con teclado y zoom, lector de pantalla y contraste forzado.
+The headless tests cover semantics, loading states, accessible names, layout stability, intentional failures, and the sample at several widths. Test a real phone, on-screen keyboard, zoom, screen reader, and forced colors separately.
 
-Para crear el ZIP local ejecuta node tests/package.mjs. Se genera release/unsloppy con los archivos de uso. Comprime esa carpeta conservando su nombre. No incluyas .git, node_modules ni los archivos de desarrollo. No hay publicación automática. Mantén el repositorio privado si deseas impedir las copias públicas que permiten algunas plataformas.
+Run node tests/package.mjs from the repository root to prepare release/unsloppy. Zip that directory with its name intact. Leave out .git, node_modules, and development files. There is no automatic publishing step. Keep the repository private to avoid allowing public copies through hosting platform features.

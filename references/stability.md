@@ -1,0 +1,65 @@
+# Size and scroll stability
+
+For a header, main area, and footer that are direct children, adapt this foundation to the page root. Lock scroll only while a modal is open. Restore the original position and preserve scrollbar space.
+
+```css
+html { scrollbar-gutter: stable; overflow-y: scroll; }
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+main { min-inline-size: 0; }
+```
+
+Use overflow-y: auto with a stable gutter when only lateral movement matters. Choose svh for stability when mobile browser chrome changes size or dvh when the footer should follow the visible edge. In a bounded app panel, use minmax(0, 1fr) and min-block-size: 0 on the scrollable region.
+
+For a binary accordion, a grid transition from 0fr to 1fr with min-height: 0 and overflow: hidden on the child may be enough. For intrinsic changes between two auto sizes, measure the inner content. This example keeps the available width and animates height. For width, measure an inner element whose natural width is independent of the wrapper. Avoid measuring a child that depends on the animated axis. If width changes line wrapping, first establish the target width and measure the resulting height before animating both axes together.
+
+```css
+.variable { display: flow-root; padding: 0; border: 0; }
+.variable > .content { display: flow-root; margin: 0; }
+```
+
+```js
+function stabilize(wrapper, axis = 'height') {
+  const inner = wrapper.firstElementChild
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const measure = node => node.getBoundingClientRect()[axis]
+  let target = measure(inner)
+  let animation
+  const priorOverflow = wrapper.style.overflow
+  function finish() {
+    animation?.cancel()
+    animation = undefined
+    wrapper.style.overflow = priorOverflow
+  }
+  function update() {
+    const nextSize = measure(inner)
+    if (nextSize === target) return
+    const start = animation ? measure(wrapper) : target
+    finish()
+    target = nextSize
+    if (reduced.matches || Math.abs(start - target) < 0.5) return
+    wrapper.style.overflow = 'clip'
+    const current = wrapper.animate(
+      [{ [axis]: start + 'px' }, { [axis]: target + 'px' }],
+      { duration: 240, easing: 'ease-in-out' }
+    )
+    animation = current
+    current.onfinish = () => { if (animation === current) finish() }
+  }
+  const observer = new ResizeObserver(update)
+  observer.observe(inner, { box: 'border-box' })
+  reduced.addEventListener('change', finish)
+  return () => {
+    observer.disconnect()
+    reduced.removeEventListener('change', finish)
+    finish()
+  }
+}
+```
+
+Attach the observer before updating the list and preserve both nodes. Call the returned cleanup function on unmount. The underlying size stays automatic. Use a box free of transforms, collapsed margins, or constraints that change the final measurement. Keep floating menus and focus rings clear of the clipped area. For moving rows, preserve stable keys, animate positions with the project’s existing mechanism, and fade outgoing states without duplicating accessible controls. Disable interpolation during continuous dragging if resizing lags.

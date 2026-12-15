@@ -1,4 +1,4 @@
-/* Componente aislado. La envoltura controla el ancho disponible. */
+/* Scoped component. The wrapper determines available width. */
 .track {
   --ink: #1b2624;
   --surface: #faf9f5;

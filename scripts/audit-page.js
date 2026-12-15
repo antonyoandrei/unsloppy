@@ -1,4 +1,4 @@
-// Auditoría orientativa del DOM actual. Sin red, persistencia ni lectura de valores.
+// Local DOM diagnostics. No network requests or persistent storage.
 function auditPage({ publicPage = true } = {}) {
   const issues = []
   const all = selector => [...document.querySelectorAll(selector)]

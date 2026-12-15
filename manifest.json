@@ -1,0 +1,22 @@
+[
+  "LICENSE",
+  "README.md",
+  "SKILL.md",
+  "INSTALL.md",
+  "install.mjs",
+  "agents/openai.yaml",
+  "assets/controls.css",
+  "assets/controls.html",
+  "scripts/audit-layout.js",
+  "scripts/audit-page.js",
+  "references/art.md",
+  "references/components.md",
+  "references/discovery.md",
+  "references/editing.md",
+  "references/interfaces.md",
+  "references/layout.md",
+  "references/onboarding.md",
+  "references/stability.md",
+  "references/tools.md",
+  "references/video.md"
+]

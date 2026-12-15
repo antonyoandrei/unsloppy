@@ -1,7 +1,4 @@
-// Ejecutar en el contexto de la página de prueba. Solo lee geometría y estilos.
-// Ejemplo: auditLayout({ peers: ['.fila .boton'], fill: ['.campo input'] })
-// Cada selector de peers representa un grupo de elementos de igual altura.
-// fill compara el elemento con el ancho interior de su padre directo.
+// Local DOM diagnostics. No network requests or persistent storage.
 function auditLayout({ peers = [], fill = [], tolerance = 1 } = {}) {
   const issues = []
   const visible = selector => [...document.querySelectorAll(selector)].filter(el =>
