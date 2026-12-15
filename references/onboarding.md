@@ -16,6 +16,6 @@ Pick two or three relevant guides. Explain each through one real observation, a 
 | Recordings or product demos | [Video](video.md), [editing](editing.md) | Build a shot list around a real action and verify the edit without sound. |
 
 ## Respond once
-Confirm the actual location and any reload needed. Mention that this is one skill with multiple guides, free for personal non-commercial use. Use the agent’s real invocation syntax, such as $unsloppy in Codex or /unsloppy in Claude Code. For other agents use plain language if necessary. Keep the response in the user’s language and aim for under 150 words.
+Confirm the actual location and any reload needed. Mention that this is one skill with multiple guides, free for personal non-commercial use. Use the agent’s real invocation syntax, such as $unsloppy in Codex or /unsloppy in Claude Code. For other agents use plain language if necessary. Write the explanation and suggested prompts in the language of the request, or the language explicitly chosen by the user. Preserve commands and URLs verbatim. Aim for under 150 words.
 
 If no project is available, offer one concrete example and ask which project or task they want to improve. If the user already supplied a task, start it. Do not repeat this tour in future responses unless requested.

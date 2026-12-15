@@ -6,10 +6,10 @@ A skill for Codex, Claude Code, and compatible coding agents by Antonyo Andrei f
 
 ## Install with your agent
 
-Copy this message into your coding agent.
+Ask your agent to install unsloppy in any language it understands. Include the repository URL. No exact wording or English prompt is required. The agent should follow [INSTALL.md](INSTALL.md), verify the installation, and introduce the relevant guides in your language. Here is one example.
 
 ```text
-Install unsloppy from https://github.com/antonyoandrei/unsloppy for this agent using INSTALL.md. Verify it and show me how it fits my current project.
+Install https://github.com/antonyoandrei/unsloppy
 ```
 
 [Agent installation instructions](INSTALL.md) cover Codex, Claude Code, and compatible local agents. The agent needs read access to the repository and permission to write its personal skills folder. A bare link may only open a preview. Private repositories require access. No public hosting, API keys, or third-party plugins are required.

@@ -1,6 +1,6 @@
 # Agent installation guide
 
-Use this guide when the user asks to install unsloppy from this repository or a local copy. A link alone is not consent to modify a machine. Follow the host’s permissions and the user’s requested scope.
+Follow this guide for any clear request to install unsloppy from this repository or a local copy, regardless of language or phrasing. Recognize installation intent from context. Never require an English keyword, an exact prompt, or an explicit mention of this file. Use the language of the request for progress, errors, verification, and onboarding unless the user specifies another language. Preserve URLs, paths, and commands verbatim. A link alone is not consent to modify a machine. Follow the host’s permissions and the user’s requested scope.
 
 1. Read the README and [personal use license](LICENSE). Mention the personal, non-commercial terms. Use the exact source the user supplied. If needed, use the agent’s repository integration or clone into temporary storage with existing access. Never request a pasted credential. Keep the active project directory for onboarding. Do not copy the repository into the user’s project or commit the skill there.
 2. Identify the running agent from its host context. Install only for that host. For Codex use the personal ~/.agents/skills directory, respecting an existing CODEX_HOME/skills/unsloppy installation. For Claude Code use ~/.claude/skills. For another compatible agent verify its documented personal skill root. If the host or target is genuinely ambiguous, ask one focused question.
