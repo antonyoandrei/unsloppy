@@ -43,12 +43,12 @@ Trace changes through the parent, siblings, footer, and scrolling element before
 
 Keep the footer in flow at the bottom of short pages and after longer content. Reserve room for predictable filtering. In bounded application panels, use an accessible scrolling results region. If the document must grow, let the parent move the footer. Never animate it separately.
 
-Stabilize the actual scroll container. Reserve its gutter, avoid repeated overflow switches, and preserve the reader’s anchor when rows above change. Follow the [sizing recipe](stability.md) for changing intrinsic dimensions. Avoid scaling text, arbitrary height caps, and transitions on every property. Reverse smoothly from the current visible value. Use the same path and duration in both directions. Default to 240 ms with symmetric ease-in-out. Honor literal ease-in when requested. Resolve immediately with reduced motion.
+Stabilize the actual scroll container. Reserve its gutter, avoid repeated overflow switches, and preserve the reader’s anchor when rows above change. Follow the [sizing recipe](stability.md) for changing intrinsic dimensions. Avoid scaling text, arbitrary height caps, and transitions on every property. Reverse smoothly from the current visible value. Use the same path and duration in both directions. Use existing timings for motion that earns its place. Honor literal ease-in when requested. Resolve immediately with reduced motion.
 
 Test empty, one, many, and empty again. Try delays, errors, rapid reversal, zoom, resizing, and changes near the document end. Inspect frames for lateral jumps, clipping, scrollbar flicker, or overlap. Compare short-page footer positions. Check focus and scroll with motion reduced.
 
 ## Motion and interaction
-Use CSS for simple states. Reserve scripted timelines for coordinated events. Motion should communicate origin, destination, or a change of state. Never hide the page until the visitor scrolls.
+Apply [motion judgment](art.md) before choosing an effect. Use CSS for simple states. Reserve scripted timelines for coordinated events. Never hide the page until the visitor scrolls.
 
 Use nav, real links, and a disclosure button with aria-expanded and aria-controls. Synchronize visual and tab states. Support Escape and restore focus on keyboard dismissal. Trap focus and disable the background only for modal interactions. Check opening, reversing, choosing, closing, and navigating back. Test keyboard, touch, zoom, contrast, narrow screens, and desktop.
 

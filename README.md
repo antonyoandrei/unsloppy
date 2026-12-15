@@ -18,6 +18,10 @@ Your agent follows [the installation guide](INSTALL.md), verifies the files, and
 
 ## Try it
 
+> Review the interactions in this catalog. Make it easy to compare several products in a row.
+
+Unsloppy [weighs each animation](references/art.md) against the task. It can repair a photo that returns to the wrong card, simplify a busy transition or remove a delay that plays after every search.
+
 > Finish both demos in one pass. Check what happens when I delete the last item, undo the deletion or clear a search. Give each demo a verdict.
 
 The [completion checklist](references/completion.md) covers design, core tasks, responsive layout, motion, accessibility and delivery. A check mark means that the agent verified that criterion on the stated target.

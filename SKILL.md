@@ -1,6 +1,6 @@
 ---
 name: unsloppy
-description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, motion, audio, 3D, and interactive experiences.
+description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, motion design, unnecessary animation, audio, 3D, and interactive experiences.
 ---
 # unsloppy
 
@@ -17,6 +17,16 @@ For each section, control, instruction, or proposed addition in scope, identify 
 
 When implementing a cleanup, remove interactions that only stage a sample or repeat an obvious action and add no value here. Remove their prompts, unused local state and styles, then close the gap. Keep the real action where it matters. Preserve intentional demos, useful comparisons, recovery paths, and accessible alternatives. If the purpose is uncertain, check the brief and dependencies before recommending removal. For reviews or narrower requests, report out-of-scope changes as proposals. See [editing decisions](references/editing.md).
 
+## Decide whether to animate
+
+For UI work, apply [motion judgment](references/art.md) to existing effects and proposed ones before tuning them. Do this even if the request just says “polish”. Compare the task with the effect, with a simpler cue and with immediate feedback. What would someone lose without the movement?
+
+- **Animate or keep** when movement makes a change easier to follow, preserves orientation or responds directly to a gesture. Repair a useful transition that misses its target.
+- **Simplify** when one cue does the job. Keep the useful part and cut competing motion, extra travel and delays.
+- **Remove or skip** when the task is equally clear without movement. Keep focus, state, feedback and access intact.
+
+Apply the decision within scope. Preserve explicitly requested behavior. Repeat the action at working speed, interrupt it and verify the result with reduced motion. A smooth effect can still waste time. Report significant decisions through their effect on the task.
+
 ## Finish in one pass
 For a request to apply unsloppy, polish or finish a UI, follow the [completion checklist](references/completion.md) from the start. In the same run, reproduce problems, fix in-scope defects, retest the real deliverable and give a verdict. A first audit is an intermediate step. Do not wait for a second request to fix known defects. For review-only requests, stop after verification and recommendations. Keep the requested scope and delivery target.
 
@@ -26,9 +36,9 @@ Run this even when the brief only says “apply unsloppy”, “polish this page
 1. Find controls that insert, remove, replace, expand, or asynchronously resize content. Inspect conditional rendering and shared consumers. For each, trace the live parent, the next displaced element, the scroll owner, and the action bar. Follow [State changes](references/transitions.md) whenever any of these can move.
 2. Open each affected surface, wait for its entrance to end, then operate the controls **inside it**. Test both directions. Include alternate paths such as removing an attachment while still on the same tab, changing delivery mode after opening a product, and clearing an error. Verify the intended state actually changed.
 3. For mutable collections, exercise many → one → none → restored, removal and undo, including the last item. Track the list, the next control, the page footer and the scrollable width together. Check where keyboard focus lands when a control vanishes.
-4. Keep stable geometry where appropriate. Where size must change, animate the affected layout in both directions. A fade, color change, animated icon, or modal entrance cannot satisfy this requirement. With reduced motion, settle immediately and preserve access.
-5. Follow the user back to where they started. For cards, galleries, zoom views and detail sheets, automatically run the [return checks](references/transitions.md) without waiting for a complaint. Test closing immediately, after scrolling and after a size change. Exercise each supported dismissal path on narrow touch and desktop layouts. Compare the moving image with the actual originating thumbnail through the last frame and after focus returns. A smooth panel can still miss its target.
-6. Before claiming success, inspect intermediate frames on desktop and mobile using [the transition probe](scripts/audit-transition.js) or equivalent measurements. Verify the changing inner region even if the outer shell is fixed. Compare final geometry with the original endpoints. A jump is an unresolved defect. Fix and retest when implementation is authorized. If runtime checks are unavailable, name the untested interactions instead of marking them passed.
+4. Keep controls and reading positions stable first. When a size change would abruptly displace them, make the actual reflow continuous in both directions. A decorative fade cannot fix a jumping parent. An immediate update is appropriate when positions stay stable and the new state is clear. With reduced motion, settle immediately and preserve access.
+5. Follow the user back to where they started. For cards, galleries, zoom views and detail sheets, automatically run the [return checks](references/transitions.md) without waiting for a complaint. Test closing immediately, after scrolling and after a size change. Exercise each supported dismissal path on narrow touch and desktop layouts. For shared images, compare the moving image with the originating thumbnail through the last frame and after focus returns. For a plain close, verify orientation, scroll and focus without adding a flight. A smooth panel can still miss its target.
+6. Before claiming success, inspect intermediate frames on desktop and mobile using [the transition probe](scripts/audit-transition.js) or equivalent measurements. Verify the changing inner region even if the outer shell is fixed. Compare final geometry with the original endpoints. Unintended jumps remain defects. Verify deliberate instant feedback by checking the new state and stable anchors. Fix and retest when implementation is authorized. If runtime checks are unavailable, name the untested interactions instead of marking them passed.
 
 ## Before you build
 1. Inspect the work, repository, available assets, and constraints. Identify the audience, the decision they face, and what would help them make it. Ask only for missing information that changes the outcome. Omit unsupported details.

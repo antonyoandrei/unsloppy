@@ -1,12 +1,12 @@
 # State changes inside an open surface
 
-Opening a dialog and changing a choice **inside** that dialog are separate interactions. Treat each visible state change as a small layout problem. Apply this to drawers, cards, product options, accordions, tabs, file pickers, form errors, carts, and asynchronous panels. Do not wait for the user to request animation.
+Opening a dialog and changing a choice **inside** that dialog are separate interactions. Treat each visible state change as a small layout problem. Apply this to drawers, cards, product options, accordions, tabs, file pickers, form errors, carts, and asynchronous panels. Apply [motion judgment](art.md) before choosing an effect. Check existing transitions automatically, including ones you may simplify or remove.
 
 ## Find the transitions before editing
 1. Inspect the render branches behind each control in scope. Trace conditional mounts, hidden attributes, display changes, keyed replacements, validation, loading, and removal. Search for shared components used on other screens. A transition bound to one handler may miss another path to the same state.
 2. For each branch map **trigger → added or removed content → persistent wrapper → displaced sibling → scroll owner**. Check computed styles for both narrow and wide layouts. A centered dialog can move both edges. A full-height sheet can hide the same jump inside its scroll body.
 3. Record what should stay fixed and what must interpolate. Test both directions. An opening animation, a fading label, a color transition, and a stable outer rectangle say nothing about the height of the live option group.
-4. Choose the simplest intervention that matches the layout. Reserve space when it serves a purpose, such as a persistent status line or action bar. Avoid a tall empty placeholder. If the screen must change size, make that change continuous.
+4. Choose the simplest intervention that matches the layout. Reserve space when it serves a purpose, such as a persistent status line or action bar. Avoid a tall empty placeholder. If resizing would displace a control or reading anchor, make that displacement continuous. When a stable layout already communicates the change, allow an instant update.
 
 ## Pattern A · Optional content under a persistent control
 Keep the disclosure and one inner element mounted in both states. Bind data-open, aria-expanded, and inert to the same state. Keep the trigger outside the collapsible area. In React, use a stable wrapper outside the conditional branch. In HTML, remove the inert attribute to enable controls. The string "false" still makes a boolean attribute present.
@@ -63,6 +63,7 @@ const report = await auditTransition({
 console.table(report.results)
 ```
 
+- For a deliberately instant update, verify the resulting content, focus, scroll and stable neighbors. Use smooth expectations only for intended travel. A disappearing decorative layer needs no replacement.
 - **jump** means nearly all travel happened in one frame or there were too few intermediate values. **drift** means a fixed anchor moved. Correct and repeat. Check height, width, or an edge of the displaced sibling, not opacity alone.
 - **unchanged** is not proof of smooth motion. Confirm the branch, inspect another inner box, or verify that stable geometry is intentional. **missing** requires a persistent selector. **unsettled** needs a longer capture. **inconclusive** requires better sampling or a more meaningful target. **review** and **excursion** require checking the timeline for late snaps, direction changes, or overshoot.
 - **interpolated** is evidence of intermediate geometry, not a quality guarantee. Inspect the frame trace for clipping, content popping, or layout that snaps under transforms. **reduced** is acceptable only with motion reduction requested. Check **review-reduced-motion** for unwanted travel. Match the final state to normal motion.
