@@ -1,0 +1,84 @@
+/* Componente aislado. La envoltura controla el ancho disponible. */
+.track {
+  --ink: #1b2624;
+  --surface: #faf9f5;
+  --line: #687670;
+  --accent: #145947;
+  --focus: #a23b00;
+  --radius: .625rem;
+  --gap: 1rem;
+  box-sizing: border-box;
+  container-type: inline-size;
+  max-inline-size: 41rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.track * { box-sizing: border-box; min-inline-size: 0; }
+.track h1 { margin-block: 0 1.25rem; line-height: 1.15; letter-spacing: -.035em; }
+.track p { margin-block: 1rem 0; font-size: .9rem; }
+.track :is(form, .fields, .actions, label) { display: grid; gap: var(--gap); }
+.track label { gap: .375rem; font-weight: 600; }
+.track :is(input, select, button) {
+  inline-size: 100%;
+  min-block-size: max(44px, 3rem);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  border-radius: var(--radius);
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.track :is(input, select) { padding: .625rem .75rem; font-weight: 400; }
+.track :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.track button {
+  display: grid;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  font-weight: 600;
+}
+.track button[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.track button > span {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: .625rem;
+  transition: transform 160ms ease-in-out;
+}
+.track button:enabled:active > span { transform: translateY(1px); }
+.track button:disabled { cursor: default; opacity: .7; }
+.track button[aria-busy="true"] > span { opacity: 0; }
+.track button[aria-busy="true"]::after {
+  content: "";
+  grid-area: 1 / 1;
+  place-self: center;
+  inline-size: 1em;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: track-wait .8s linear infinite;
+}
+@keyframes track-wait { to { transform: rotate(1turn); } }
+@container (min-width: 29rem) {
+  .track :is(.fields, .actions) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @supports (grid-template-rows: subgrid) {
+    .track label { grid-row: span 2; grid-template-rows: subgrid; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track button > span { transition: none; }
+  .track button:enabled:active > span { transform: none; }
+  .track button[aria-busy="true"]::after { animation: none; }
+}
+@media (forced-colors: active) {
+  .track button { box-shadow: none; border-color: ButtonText; }
+  .track :focus-visible { outline-color: Highlight; }
+}

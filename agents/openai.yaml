@@ -1,0 +1,4 @@
+interface:
+  display_name: "unsloppy"
+  short_description: "UI semántica, dirección visual, SEO y vídeo con identidad"
+  default_prompt: "Usa $unsloppy para revisar y mejorar esta pieza. Conserva lo útil, elimina el relleno y comprueba el resultado en su formato final."

@@ -1,0 +1,9 @@
+{
+  "name": "unsloppy",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Antonyo Andrei",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "devDependencies": { "playwright-core": "1.66.0" }
+}
