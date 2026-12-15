@@ -69,3 +69,29 @@ console.table(report.results)
 - Default sampling is 600 ms. Increase duration for async content. Use a foreground tab and stable scroll. Browser scroll anchoring can mask changes in viewport-relative top. Pair it with a height or scrollTop trace.
 
 Report the specific branch, directions, sizes, and any unverified paths. Static screenshots, a passing initial layout audit, low layout shift metrics, or finding a CSS transition in source cannot establish that an interaction is smooth.
+
+## Return to the opener
+
+When a card, photo or preview expands, include the return in the first interaction pass. Inspect the component and the live UI to find each dismissal path. Record the trigger, item identity, thumbnail, focus, page and rail scroll positions before opening. If the design uses a simple dialog with no shared image, check its own exit, focus and scroll recovery. Do not invent a zoom effect.
+
+1. Open from a normal grid and, where available, a scrolled row. Sample both directions on desktop and a narrow touch viewport. Repeat in a short viewport and a tall one, with classic and overlay scrollbars. Try each real exit, including close, backdrop, Escape, browser Back and swipe. Use actual input where possible. Record simulated gestures separately.
+2. Repeat after changing a choice that resizes the panel, scrolling inside it until the photo is partly clipped, switching photos, rotating or resizing, and closing before entry finishes. Check an interrupted drag, a rapid reopen and reduced motion. Include an offscreen or removed origin when the flow permits it.
+3. For a shared image, load [audit-transition.js](../scripts/audit-transition.js) in the foreground test page. With the detail open, run the following for each reversible action. The probe can match a unique visible image pair by current source. For repeated products, alternate resolutions or replacement nodes, pass unique selectors for photo and destination tied to the exact opener. Set flight to the selector of a temporary moving image if the implementation uses one. Use the same measurements around real input for gestures and keyboard paths.
+
+~~~js
+const result = await auditReturn({
+  act: () => document.querySelector('dialog .close').click(),
+  // photo: 'dialog .gallery img.current',
+  // destination: '[data-item="42"] .thumbnail',
+  // flight: '.moving-photo',
+  duration: 700
+})
+console.log(result.status, result.gap)
+~~~
+
+The gap is the largest difference in CSS pixels between corresponding edges of the last visible moving frame and the settled destination. The default tolerance is 2 px. The probe measures centered, unpadded object-fit contain images and plain rectangles. Use equivalent painted bounds for cropped, off-center, rotated or canvas content. Pause at departure, midpoint and handoff. Inspect clipping, overlap, duplicate images, image identity, contrast, background flashes, blend modes and corners. Check a secondary photo against the original thumbnail. A geometry result alone cannot establish that the correct item was visible.
+
+- **landed** needs a visual check of the handoff and confirmation that the original item, scroll and focus were restored. **reduced** permits an immediate return with reduced motion.
+- **missed-target**, **jump**, **interrupted**, **handoff-shift** or **missing-destination** require investigation. A fade alone cannot pass for a visible shared return. **unsettled**, **inconclusive** and **review-reduced-motion** need a longer or clearer recording, or a motion fix. Never count them as a pass.
+- Recompute the visible photo and the destination just before closing. Account for object fit, scroll clipping, hover, press scale, sticky headers, viewport changes and moving ancestors. Reverse from the current frame if interrupted. Keep one visible image throughout the transfer and restore the original immediately at handoff. Reuse the path and timing in both directions. If the origin is gone or fully hidden, use a short local fallback and restore focus to a useful control. Do not scroll the page to manufacture a target.
+- Retest the original failure on the delivered version and add a regression case for the underlying pattern. Include any untested exit in the verdict.

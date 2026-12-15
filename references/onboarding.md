@@ -9,6 +9,7 @@ Pick two or three relevant guides. Explain each through one real observation, a 
 
 | Evidence | Useful guides | Possible starting point |
 | --- | --- | --- |
+| Finishing an interface or checking a handoff | [Completion](completion.md), [state changes](transitions.md) | Remove and restore the last item. Check focus, the next action and the footer on the exact build the recipient will open. |
 | Forms, checkout, or booking | [Layout](layout.md), [components](components.md), [state changes](transitions.md) | Compare long labels, keyboard reach, and the live summary while switching delivery methods. |
 | Content-heavy site or portfolio | [Editing](editing.md), [discovery](discovery.md) | Open on actual work and check direct links, titles, and language alternates. |
 | Product UI or AI workspace | [Interfaces](interfaces.md), [components](components.md) | Preserve draft input during errors and distinguish approval from completion. |

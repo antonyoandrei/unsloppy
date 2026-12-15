@@ -22,6 +22,18 @@ Before — “Dashboard / Welcome back / Here you can see your invoices,” four
 
 After — if collection is the priority, open with “Overdue invoices” sorted by due date. Preserve access to all invoices. Distinguish “No overdue invoices” from “No matches for these filters.” Offer to clear filters only in the second case.
 
+## A feature can work and still get in the way
+A shop asks visitors to switch an imaginary customer's initials on a sample bag. The selection only changes a decorative mockup. The page is for requesting a quote. Remove the picker and its invitation, keep the example, and check that requesting a quote still works. Leave personalization in the order editor.
+
+Change the decision if the visitor can compare print locations, see the price change, or inspect a design before committing. A preview can answer a real question without saving anything. If the brief is to teach personalization, keep the demonstration and distinguish sample changes from a saved order.
+
+Before removing a duplicate, check its audience, breakpoint, keyboard path, error states, and dependencies. A second action may be the only reachable one on a phone. A broken primary action needs repair even if deleting it would make the screen cleaner. Only add a replacement if a real task remains unsupported.
+
+## Example of a short handoff
+> I removed the initials picker from the quote page because it only changed a sample bag. Customers can still personalize their bags in the order editor. I verified the quote form and editor on desktop. Mobile remains untested.
+
+For a review of the same page, describe the observed behavior and recommend removing the picker. Do not frame the extra choice as a software error or claim that it reduced sales.
+
 ## Regression checks
 - A gallery should not require a button to reach images already displayed beneath it.
 - Useful FAQs retain questions and accessible controls when the introduction disappears.

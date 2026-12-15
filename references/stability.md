@@ -18,6 +18,14 @@ main { min-inline-size: 0; }
 
 Use overflow-y: auto with a stable gutter when only lateral movement matters. Choose svh for stability when mobile browser chrome changes size or dvh when the footer should follow the visible edge. In a bounded app panel, use minmax(0, 1fr) and min-block-size: 0 on the scrollable region.
 
+## Scrollable panels
+
+A reserved gutter can shift the visible content even with no scrollbar in sight. Compare inner controls with the fixed action row, including their outer right edges. Use the [layout probe](../scripts/audit-layout.js) with aligned pairs such as { aligned: [['.item', '.actions']] } when those elements share both edges. For a split action row compare the first and last controls to the corresponding edge of the content. Check each state at rest and during transitions.
+
+Test a tall, narrow viewport with short content and a shorter one that must scroll. Cover classic scrollbars and overlay or hidden scrollbars. Verify that opening and closing preserves page width and scroll position, that the backdrop reaches the viewport edge, and that no empty strip separates the last field from the main action. Size a sheet to its content when suitable, cap it at the available height and let the middle scroll. Avoid fixed pixel compensation for a scrollbar whose width varies by platform.
+
+## Intrinsic size changes
+
 For a binary accordion, a grid transition from 0fr to 1fr with min-height: 0 and overflow: hidden on the child may be enough. For intrinsic changes between two auto sizes, measure the inner content. This example keeps the available width and animates height. For width, measure an inner element whose natural width is independent of the wrapper. Avoid measuring a child that depends on the animated axis. If width changes line wrapping, first establish the target width and measure the resulting height before animating both axes together.
 
 ```css

@@ -1,5 +1,5 @@
 // Local DOM diagnostics. No network requests or persistent storage.
-function auditLayout({ peers = [], fill = [], tolerance = 1 } = {}) {
+function auditLayout({ peers = [], fill = [], aligned = [], tolerance = 1 } = {}) {
   const issues = []
   const visible = selector => [...document.querySelectorAll(selector)].filter(el =>
     el.getClientRects().length && getComputedStyle(el).visibility === 'visible')
@@ -11,6 +11,21 @@ function auditLayout({ peers = [], fill = [], tolerance = 1 } = {}) {
     if (heights.length < 2) issues.push({issue:'insufficient-peers',selector})
     else if (Math.max(...heights)-Math.min(...heights)>tolerance)
       issues.push({issue:'height',selector,heights})
+  }
+  // Controls inside a scroll area and fixed actions can each fill their
+  // parent while disagreeing about the actual edges on screen.
+  for (const pair of aligned) {
+    if (!Array.isArray(pair) || pair.length !== 2)
+      throw new TypeError('Each aligned pair needs two selectors.')
+    const matches = pair.map(visible)
+    if (matches.some(nodes => nodes.length !== 1)) {
+      issues.push({issue:'alignment-target', selectors:pair, counts:matches.map(nodes => nodes.length)})
+      continue
+    }
+    const [a, b] = matches.map(([el]) => el.getBoundingClientRect())
+    const gaps = [a.left - b.left, a.right - b.right]
+    if (gaps.some(gap => Math.abs(gap) > tolerance))
+      issues.push({issue:'misaligned', selectors:pair, gaps})
   }
   for (const selector of fill) {
     const nodes = visible(selector)

@@ -155,3 +155,40 @@ test('Footer follows content without changing usable width', async t => {
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
   await page.evaluate(() => cleanup())
 })
+
+test('A visible icon still needs a name after its caption disappears on mobile', async t => {
+  const page = await fixture(t, 1280)
+  await page.setContent(`<!doctype html><html lang="en"><title>Shop</title>
+    <style>@media(max-width:600px){button span{display:none}}</style>
+    <main><h1>Shop</h1><button><svg aria-hidden="true" width="22" height="22"></svg>
+    <span>Choose store</span></button></main></html>`)
+  await page.addScriptTag({ path: resolve('scripts/audit-page.js') })
+  const issues = () => page.evaluate(() => auditPage({ publicPage: false }).map(x => x.issue))
+  assert.deepEqual(await issues(), [])
+  await page.setViewportSize({ width: 390, height: 844 })
+  assert.deepEqual(await issues(), ['control-name'])
+  await page.locator('button').evaluate(btn => btn.setAttribute('aria-label', 'Choose store'))
+  assert.deepEqual(await issues(), [])
+  assert.equal(await page.getByRole('button', { name: 'Choose store' }).count(), 1)
+})
+
+test('A scrollable body can fill its parent and still miss the fixed action edge', async t => {
+  const page = await fixture(t)
+  await page.setContent(`<!doctype html><style>
+    section { padding: 0 18px }
+    .body { padding-right: 33px }
+  </style><section class="body"><div id="item">Item</div></section>
+  <section><div id="buttons">Actions</div></section>`)
+  await page.addScriptTag({ path: resolve('scripts/audit-layout.js') })
+  const check = () => page.evaluate(() => auditLayout({
+    fill: ['#item', '#buttons'], aligned: [['#item', '#buttons']]
+  }))
+  const issues = await check()
+  assert.equal(issues.length, 1)
+  assert.equal(issues[0].issue, 'misaligned')
+  assert.deepEqual(issues[0].gaps, [0, -15])
+  await page.locator('.body').evaluate(el => el.style.paddingRight = '18px')
+  assert.deepEqual(await check(), [])
+  await page.locator('#buttons').evaluate(el => el.hidden = true)
+  assert.equal((await check()).find(x => x.issue === 'alignment-target').counts[1], 0)
+})

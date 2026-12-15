@@ -18,6 +18,14 @@ Your agent follows [the installation guide](INSTALL.md), verifies the files, and
 
 ## Try it
 
+> Finish both demos in one pass. Check what happens when I delete the last item, undo the deletion or clear a search. Give each demo a verdict.
+
+The [completion checklist](references/completion.md) covers design, core tasks, responsive layout, motion, accessibility and delivery. A check mark means that the agent verified that criterion on the stated target.
+
+Unsloppy reports which problems it found, what it removed, added or improved for users, and what still needs testing. It separates recommendations from completed changes.
+
+> Simplify the checkout. Remove controls that serve no purpose, keep useful ways to recover from errors, and tell me what changed for shoppers.
+
 > Review the booking page. Put available dates in the first screen, keep the arrows under my thumb when I switch months, and make sure I can see the full price before confirming.
 
 > Turn these screenshots into a 15-second vertical demo. Open with the result and make the edit clear with the sound off.
@@ -68,7 +76,11 @@ auditLayout({
 auditPage({ publicPage: false })
 ```
 
-Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. For a change inside a dialog, use [audit-transition.js](scripts/audit-transition.js) and the [frame sampling guide](references/transitions.md) to compare the live region, its neighbors, and the scroll area in both directions. The diagnostic scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
+Use `aligned` to compare two visible elements that should share the same left and right edges, even across different parents. For example, `auditLayout({ aligned: [[".fields", ".actions"]] })` checks the field group against its action row.
+
+Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. For a change inside a dialog, use [audit-transition.js](scripts/audit-transition.js) and the [frame sampling guide](references/transitions.md) to compare the live region, its neighbors, and the scroll area in both directions. For a photo that opens into a detail view, [check the return](references/transitions.md) with auditReturn(). It measures how closely the moving image meets its thumbnail and catches a snap after the dialog disappears.
+
+The diagnostic scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
 
 </details>
 

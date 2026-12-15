@@ -1,7 +1,7 @@
 # Interface direction
 
 ## Before the first sketch
-Apply these checks proactively. Honor explicit design decisions and working components. Identify what the visitor wants to do, what they need to see, and what real material you have.
+Apply these checks proactively. Honor explicit design decisions. Check the [purpose of existing controls](editing.md) before refining their appearance. Identify what the visitor wants to do, what they need to see, and what real material you have.
 
 Try the page without a promotional hero. Start a portfolio with identifiable work, a booking flow with availability, and a returning user’s workspace with the last relevant state. Keep a hero if it is the clearest demonstration, orientation, or action. Retain a meaningful heading even when visually understated.
 

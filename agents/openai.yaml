@@ -1,4 +1,4 @@
 interface:
   display_name: "unsloppy"
   short_description: "Semantic UI, visual direction, SEO, and video"
-  default_prompt: "Use $unsloppy to refine this work. Remove clutter and test real interactions, including size changes inside open dialogs in both directions."
+  default_prompt: "Use $unsloppy to finish this interface, fix and retest the flows, and give me a readiness verdict with evidence for each check."

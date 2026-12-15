@@ -144,3 +144,111 @@ test('A disappearing selector or a moving anchor cannot pass as a fixed region',
   })).results.map(track => track.status))
   assert.deepEqual(statuses, ['missing','drift'])
 })
+
+test('Filtering through empty and restored states moves the footer continuously', async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 680 }, reducedMotion: 'no-preference' })
+  t.after(() => page.close())
+  await page.setContent(`<!doctype html><style>${box}
+    html { scrollbar-gutter:stable }
+    body { margin:0 }
+    .row { height:96px }
+    footer { height:48px }
+    </style>
+    <button>Filter</button>
+    <main class="variable"><div class="content"></div></main>
+    <footer>Contact</footer>`)
+  await page.addScriptTag({ path: resolve('scripts/audit-transition.js') })
+  await page.addScriptTag({ content: stabilize })
+  await page.evaluate(() => {
+    const list = document.querySelector('.content')
+    const draw = count => {
+      list.replaceChildren()
+      if (!count) list.textContent = 'No results'
+      for (let i = 0; i < count; i++) {
+        const row = document.createElement('div')
+        row.className = 'row'
+        row.textContent = 'Item ' + i
+        list.append(row)
+      }
+    }
+    draw(8)
+    stabilize(document.querySelector('main'))
+    const counts = [1, 0, 8]
+    document.querySelector('button').onclick = () => draw(counts.shift())
+  })
+  for (const count of [1, 0, 8]) {
+    const checks = await page.evaluate(async () => (await auditTransition({
+      act: () => document.querySelector('button').click(),
+      watch: [
+        { selector: 'main' }, { selector: 'footer', metric: 'top' },
+        { selector: 'html', metric: 'clientWidth', expect: 'fixed' }
+      ],
+      duration: 500
+    })).results)
+    assert.equal(await page.locator('.row').count(), count)
+    assert.deepEqual(checks.map(track => track.status), ['interpolated', 'interpolated', 'fixed'])
+    assert.equal(await page.locator('main').evaluate(el => el.clientHeight), await page.locator('.content').evaluate(el => el.clientHeight))
+  }
+})
+
+async function gallery(t) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  t.after(() => page.close())
+  const src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100"/></svg>')
+  await page.setContent(`<style>
+    img { position:fixed; object-fit:contain; transform-origin:top left }
+    #thumb { left:10px; top:500px; width:140px; height:100px }
+    #photo { left:80px; top:100px; width:200px; height:200px }
+  </style><img id="thumb" src="${src}"><dialog><img id="photo" src="${src}"></dialog>`)
+  await page.addScriptTag({ path: resolve('scripts/audit-transition.js') })
+  await page.evaluate(async () => {
+    await Promise.all([...document.images].map(img => img.decode()))
+    const detail = document.querySelector('dialog')
+    detail.showModal()
+    window.check = async mode => {
+      const photo = document.querySelector('#photo')
+      const thumb = document.querySelector('#thumb')
+      const action = () => {
+        if (mode === 'instant') return detail.close()
+        const transform = mode === 'fade' ? 'none' :
+          'translate(-50px,' + (mode === 'stale' ? 365 : 400) + 'px) scale(.5)'
+        const animation = photo.animate([{ transform: 'none' }, {
+          transform, opacity: mode === 'fade' ? 0 : 1
+        }], { duration: 260, easing: 'ease-in-out', fill: 'both' })
+        animation.onfinish = () => requestAnimationFrame(() => {
+          detail.close()
+          if (mode === 'shift') setTimeout(() => { thumb.style.left = '25px' }, 45)
+        })
+      }
+      return auditReturn({ act: action, duration: 520 })
+    }
+  })
+  return page
+}
+
+for (const [mode, expected] of [
+  ['match', 'landed'], ['stale', 'missed-target'], ['fade', 'missed-target'],
+  ['shift', 'handoff-shift'], ['instant', 'missed-target']
+]) {
+  test('Photo return detects ' + mode + ' on a narrow screen', async t => {
+    const page = await gallery(t)
+    const result = await page.evaluate(mode => check(mode), mode)
+    assert.equal(result.status, expected)
+    if (mode === 'match') assert.ok(result.gap <= 2)
+    if (mode === 'stale') assert.ok(result.gap >= 34)
+  })
+}
+
+test('Return probe honors reduced motion and refuses ambiguous thumbnails', async t => {
+  const page = await gallery(t)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(async () => {
+    const copy = document.querySelector('#thumb').cloneNode()
+    copy.id = 'duplicate'
+    document.body.append(copy)
+    await copy.decode()
+  })
+  await assert.rejects(page.evaluate(() => check('instant')), /actual opener/)
+  await page.locator('#duplicate').evaluate(el => el.remove())
+  assert.equal(await page.evaluate(async () => (await check('instant')).status), 'reduced')
+})

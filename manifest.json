@@ -11,6 +11,7 @@
   "scripts/audit-page.js",
   "scripts/audit-transition.js",
   "references/art.md",
+  "references/completion.md",
   "references/components.md",
   "references/discovery.md",
   "references/editing.md",
