@@ -1,14 +1,16 @@
 # unsloppy
 
-A Codex skill by Antonyo Andrei for designing interfaces, editing copy, and directing product videos. Start with what the viewer needs to see or do. Remove what gets in the way.
+A skill for Codex, Claude Code, and compatible coding agents by Antonyo Andrei for designing interfaces, editing copy, and directing product videos. Start with what the viewer needs to see or do. Remove what gets in the way.
 
 **Version 1.1.0 · Free for personal use · [License](LICENSE)**
 
 ## Install with your agent
 
-Copy this repository’s URL and send one message to your coding agent. Replace the placeholder with the link.
+Copy this message into your coding agent.
 
-> Install unsloppy from <repository URL> for this agent using INSTALL.md. Verify it and show me how it fits my current project.
+```text
+Install unsloppy from https://github.com/antonyoandrei/unsloppy for this agent using INSTALL.md. Verify it and show me how it fits my current project.
+```
 
 [Agent installation instructions](INSTALL.md) cover Codex, Claude Code, and compatible local agents. The agent needs read access to the repository and permission to write its personal skills folder. A bare link may only open a preview. Private repositories require access. No public hosting, API keys, or third-party plugins are required.
 
