@@ -1,5 +1,7 @@
 # unsloppy
 
+**Less AI slop. More design judgment.**
+
 A skill for Codex, Claude Code, and compatible coding agents by Antonyo Andrei for designing interfaces, editing copy, and directing product videos. Start with what the viewer needs to see or do. Remove what gets in the way.
 
 **Version 1.1.0 · Free for personal use · [License](LICENSE)**
