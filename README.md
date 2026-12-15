@@ -14,7 +14,7 @@ Install https://github.com/antonyoandrei/unsloppy
 
 Your agent follows [the installation guide](INSTALL.md), verifies the files, and suggests two or three ways to use unsloppy in your current project.
 
-[Download v1.1.0](https://github.com/antonyoandrei/unsloppy/releases/download/v1.1.0/unsloppy-1.1.0.zip) · [Release notes](https://github.com/antonyoandrei/unsloppy/releases/tag/v1.1.0) · [Free for personal use](LICENSE)
+[Latest published release](https://github.com/antonyoandrei/unsloppy/releases/latest) · [Free for personal use](LICENSE)
 
 ## Try it
 
@@ -34,7 +34,7 @@ Extract the ZIP. Copy the packaged unsloppy directory into the personal skills f
 
 On Windows, ~ is your user profile. For other agents, check their documented personal skill directory.
 
-The installable package includes the guides, examples, and two diagnostic scripts. The skill itself requires no Node installation or plugins. Individual production tasks may require project-specific tools.
+The installable package includes the guides, examples, and three diagnostic scripts. The skill itself requires no Node installation or plugins. Individual production tasks may require project-specific tools.
 
 </details>
 
@@ -46,7 +46,7 @@ The installable package includes the guides, examples, and two diagnostic script
 | Task | References |
 | --- | --- |
 | Direction and copy | [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
-| Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) |
+| Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) · [State changes](references/transitions.md) |
 | Public websites | [SEO, GEO, and AEO](references/discovery.md) |
 | Production | [Video](references/video.md) · [Art and motion](references/art.md) |
 | Optional integrations | [Tools and sources](references/tools.md) |
@@ -68,7 +68,7 @@ auditLayout({
 auditPage({ publicPage: false })
 ```
 
-Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. Both scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
+Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. For a change inside a dialog, use [audit-transition.js](scripts/audit-transition.js) and the [frame sampling guide](references/transitions.md) to compare the live region, its neighbors, and the scroll area in both directions. The diagnostic scripts read the local DOM without sending data. An empty result covers only the automated checks. Review the accessibility tree, physical keyboard behavior, initial HTML, and server responses separately.
 
 </details>
 

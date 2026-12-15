@@ -9,6 +9,7 @@
   "assets/controls.html",
   "scripts/audit-layout.js",
   "scripts/audit-page.js",
+  "scripts/audit-transition.js",
   "references/art.md",
   "references/components.md",
   "references/discovery.md",
@@ -18,5 +19,6 @@
   "references/onboarding.md",
   "references/stability.md",
   "references/tools.md",
+  "references/transitions.md",
   "references/video.md"
 ]

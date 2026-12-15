@@ -9,7 +9,7 @@ Pick two or three relevant guides. Explain each through one real observation, a 
 
 | Evidence | Useful guides | Possible starting point |
 | --- | --- | --- |
-| Forms, checkout, or booking | [Layout](layout.md), [components](components.md), [stability](stability.md) | Compare long labels, keyboard reach, and the summary after validation. |
+| Forms, checkout, or booking | [Layout](layout.md), [components](components.md), [state changes](transitions.md) | Compare long labels, keyboard reach, and the live summary while switching delivery methods. |
 | Content-heavy site or portfolio | [Editing](editing.md), [discovery](discovery.md) | Open on actual work and check direct links, titles, and language alternates. |
 | Product UI or AI workspace | [Interfaces](interfaces.md), [components](components.md) | Preserve draft input during errors and distinguish approval from completion. |
 | Motion, games, or 3D | [Art](art.md), [tools](tools.md) | Test the motionless state, input changes, and model loading. |

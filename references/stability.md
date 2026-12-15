@@ -1,5 +1,7 @@
 # Size and scroll stability
 
+For conditional content inside dialogs, forms, and other surfaces, first trace [state changes](transitions.md). Keep external margins on the wrapper when moving children into a new formatting context. Verify both resting sizes against the original. A smooth transition that adds an extra gap is still a regression.
+
 For a header, main area, and footer that are direct children, adapt this foundation to the page root. Lock scroll only while a modal is open. Restore the original position and preserve scrollbar space.
 
 ```css

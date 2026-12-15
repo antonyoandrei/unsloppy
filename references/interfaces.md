@@ -38,6 +38,7 @@ Prefer ordinary navigation when it works. Keep frequent destinations visible whe
 - Push-down drawer — expand a multi-column directory in flow when the content below must remain readable.
 
 ## Layout stability
+See [state changes](transitions.md) for conditional controls, secondary actions, and frame checks inside open surfaces.
 Trace changes through the parent, siblings, footer, and scrolling element before updating filters, results, errors, or tabs. Reserve predictable space with intrinsic ratios, stable columns, minimum block sizes, and tabular digits. Preserve existing results while fetching. For a few compact states, share a grid cell and make hidden states inert and invisible. Avoid rigid heights and oversized gaps.
 
 Keep the footer in flow at the bottom of short pages and after longer content. Reserve room for predictable filtering. In bounded application panels, use an accessible scrolling results region. If the document must grow, let the parent move the footer. Never animate it separately.
