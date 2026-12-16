@@ -28,8 +28,8 @@ This is a snapshot of browser-exposed animations. It cannot see future effects, 
 
 ## Directed video and loops
 
-Follow [video direction](video.md) for framing, pacing and sound. Verify the exported file at its delivery size.
+Follow [video direction](video.md) for framing, pacing and sound. Before a full render, capture five or six key frames, inspect them against the [direction values](direction.md) and fix what you see. Check the arithmetic of the layout too: cells, gaps and the final resolution must add up. Verify the exported file at its delivery size.
 
-- **Product film** · [Remotion Skills](https://github.com/remotion-dev/skills). Derive each shot from a frame and explicit inputs. Seek to the same frame twice, including backwards, and compare the product state, caption and camera. Test a long translation and late media before rendering the full piece.
+- **Product film** · [Remotion](https://github.com/remotion-dev/remotion). Derive each shot from a frame and explicit inputs. Seek to the same frame twice, including backwards, and compare the product state, caption and camera. Test a long translation and late media before rendering the full piece.
 - **Explainers** · [Motion Canvas](https://github.com/motion-canvas/motion-canvas) and [Manim](https://github.com/ManimCommunity/manim). Mark the exact spoken word or action that motivates each reveal. Preserve object identity between steps. Lock chart scales while comparing values, include units and sources, and keep decreases visible. Never invent growth to illustrate a result. Hold the final diagram long enough to read without sound.
 - **Playback and export** · [Lottie Web](https://github.com/airbnb/lottie-web) and [gifenc](https://github.com/mattdesl/gifenc). For an existing asset, map named states to precise playback segments, show a meaningful static frame with reduced motion and release the player on unmount. For GIF delivery, compare a shared palette with per-frame palettes for flicker. Verify frame delays, transparency, total duration, file size and the loop seam in a real viewer. Include the first frame only once in each cycle.

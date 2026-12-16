@@ -26,7 +26,7 @@ Test a tall, narrow viewport with short content and a shorter one that must scro
 
 ## Intrinsic size changes
 
-For a binary accordion, a grid transition from 0fr to 1fr with min-height: 0 and overflow: hidden on the child may be enough. For intrinsic changes between two auto sizes, measure the inner content. This example keeps the available width and animates height. For width, measure an inner element whose natural width is independent of the wrapper. Avoid measuring a child that depends on the animated axis. If width changes line wrapping, first establish the target width and measure the resulting height before animating both axes together.
+For a binary accordion, a grid transition from 0fr to 1fr with min-height: 0 and overflow: hidden on the child may be enough. Where supported, `interpolate-size: allow-keywords` on the root lets `block-size` transition to and from `auto` without measuring. Browsers without it change instantly, which is an acceptable fallback. For intrinsic changes between two auto sizes, measure the inner content. This example keeps the available width and animates height. For width, measure an inner element whose natural width is independent of the wrapper. Avoid measuring a child that depends on the animated axis. If width changes line wrapping, first establish the target width and measure the resulting height before animating both axes together.
 
 ```css
 .variable { display: flow-root; padding: 0; border: 0; }
@@ -71,5 +71,7 @@ function stabilize(wrapper, axis = 'height') {
   }
 }
 ```
+
+For loading, render the real component with placeholder content instead of a separate skeleton, so lines, media ratios and actions match the result and nothing moves when data arrives.
 
 Attach the observer before updating the list and preserve both nodes. Call the returned cleanup function on unmount. The underlying size stays automatic. Use a box free of transforms, collapsed margins, or constraints that change the final measurement. Keep floating menus and focus rings clear of the clipped area. For moving rows, preserve stable keys, animate positions with the project’s existing mechanism, and fade outgoing states without duplicating accessible controls. Disable interpolation during continuous dragging if resizing lags.

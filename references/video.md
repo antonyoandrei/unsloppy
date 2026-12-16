@@ -5,6 +5,8 @@ Write one verifiable claim the piece should demonstrate. Match format and runnin
 
 Build a shot list with in and out points, action, framing, sound, and transition. Each cut should reveal information or change perspective. Match by gesture, sound, or shape. Hold the camera still while the product moves. Hold long enough to read important values. Avoid routine logo intros, constant zooms, and word-by-word reveals.
 
+Give each shot one idea and room around it. Keep the background quiet and put the color on the product or interface. Avoid bright on bright. Use the brand’s own typefaces, two at most, with the same rules for titles, interface and small print. Let cuts disappear unless the transition itself explains something. Cut to the tempo of the music and keep effects to the few actions that matter.
+
 ### Sample edit for an audio tool
 | Time | Picture | Audio |
 | --- | --- | --- |

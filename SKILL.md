@@ -1,6 +1,6 @@
 ---
 name: unsloppy
-description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, motion design, unnecessary animation, interactive graphics, data visualization, GIF export, audio, 3D, and interactive experiences.
+description: Design, implement, and review websites, apps, semantic HTML and CSS components, portfolios, SEO, GEO, AEO, product demos, and video. Use for finishing and verifying interfaces, UX audits, unnecessary controls, executive change reports, generic AI layouts, repetitive copy, responsive forms, layout shifts, image returns, shared element transitions, dialog resizing, conditional fields, option changes, visual direction, brand identity, typography and font choice, dark mode, mobile touch behavior, CSS visual effects, isometric technical drawings, motion design, unnecessary animation, interactive graphics, data visualization, GIF export, audio, 3D, interactive experiences, tool selection for motion and graphics, Blender asset workflows, explainers, and video rendering.
 ---
 # unsloppy
 
@@ -11,6 +11,9 @@ When asked to install, set up, or explain the skill for a project, follow [the o
 
 ## Scope first
 Preserve user capabilities and explicit requirements. For structure and CSS requests, leave data, handlers, business logic, routes, and public APIs intact. Prefer native features over new dependencies. Explain any limitation that would require behavior changes. Use the references to guide an original implementation that fits the project.
+
+## Select the workflow
+For every task, identify the deliverable, who controls change (user, data or timeline), and the observable acceptance test. For ordinary layout, copy, accessibility or discovery work go straight to the relevant guides below. For motion, live data, graphics, editing surfaces, 3D assets, video or export, use the [workflow selector](references/routes.md) before choosing dependencies. Apply its decision order even when the user gives no tool name. Combine stages only when one produces a required input for another. Keep this selection internal unless a tradeoff affects delivery.
 
 ## Decide what belongs before polishing it
 For each section, control, instruction, or proposed addition in scope, identify the user's goal here. Try the task without it. What decision, capability, understanding, or protection would the user lose? Trace the effect beyond the click. A working toggle can still be a distraction.
@@ -45,16 +48,17 @@ Run this even when the brief only says “apply unsloppy”, “polish this page
 ## Before you build
 1. Inspect the work, repository, available assets, and constraints. Identify the audience, the decision they face, and what would help them make it. Ask only for missing information that changes the outcome. Omit unsupported details.
 2. Try opening with the evidence. A record store might offer a sample beside the sleeve and price. An editing tool might show the cut. Drop the introduction if the result is clearer without it.
-3. For new work, consider two different first actions or points of view. Pick the stronger one and build it. Keep local fixes local.
+3. For new work, follow [visual direction](references/direction.md): write the one-sentence idea, compare three directions and record the chosen values. Keep local fixes local.
 4. Choose one distinctive detail rooted in the subject. Swap in a competitor’s name. If nothing feels out of place, find stronger evidence. Never invent customers, metrics, features, or results.
 
 ## Choose the relevant guides
 - Any interface change — [Semantic components](references/components.md) and [Layout and forms](references/layout.md). Use native elements, preserve focus, review states, and scope styles.
+- New products, redesigns, brands, font choice, or a look that feels generic — [Visual direction](references/direction.md).
 - Websites, apps, dashboards, navigation, or Figma — [Interfaces](references/interfaces.md) and [Editing](references/editing.md).
 - Public pages, portfolios, SEO, AEO, or GEO — [Discovery](references/discovery.md). Make each page directly accessible and support its claims. Preserve access controls and indexing policies for private apps.
 - Dynamic lists, filters, resizing, footers, or scrollbars — [Layout stability](references/stability.md). Prevent avoidable movement first. Respect reduced motion.
 - Storyboards, product demos, voice, captions, or editing — [Video direction](references/video.md). For timed diagrams, animation assets and GIFs, use [directed video and loops](references/motion.md).
-- Imagery, mascots, animation, games, or 3D — [Art and motion](references/art.md). For editors, canvas or spatial views, check [drawing and input](references/motion.md).
+- Imagery, mascots, isometric technical drawings, animation, games, or 3D — [Art and motion](references/art.md). For editors, canvas or spatial views, check [drawing and input](references/motion.md).
 - Optional integrations and sources — [Tools](references/tools.md). Use only what the task needs. Check availability before relying on an external service.
 
 ## Keep related screens consistent

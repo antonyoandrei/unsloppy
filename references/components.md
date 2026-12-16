@@ -8,6 +8,8 @@ Identify the intent, minimum content, states, and elements that must stay put. I
 - Use anchors with real href destinations and buttons with explicit types for actions. Avoid nested controls. A row containing independent actions should not become one large button. Preserve back navigation, opening in a new tab, and deep links.
 - Use ul or ol and li for collections, tables with captions and associated headers for comparisons, and dl for attribute-value pairs. Give time a machine-readable datetime. Use meaningful alt text or an empty alt for decoration. Add figure and figcaption for contextual captions.
 - Associate labels with controls. Use fieldset and legend for related choices. Consider details for simple disclosures and dialog for modal interactions. Add ARIA only for missing states or relationships. Inspect accessible names and roles in the accessibility tree.
+- Reach for the platform before scripting it. Open dialogs and popovers with `commandfor` and `command`, or `popover` and `popovertarget`. Use `closedby="any"` on a dialog that is safe to dismiss with an outside click. Use meter for a value in a known range, progress for completion, output for a calculated result and datalist for suggestions that still accept free text. Check current browser support and keep a working fallback for anything new.
+- In apps, prefer the system’s current components, such as tab bars, sheets and pickers. They update with the operating system. Rebuild only what the platform lacks.
 
 ## Build in layers
 1. Define roles for surface, content, secondary text, border, focus, danger, and accent. Share type, radius, and spacing scales. Check light, dark, and forced-color contexts.

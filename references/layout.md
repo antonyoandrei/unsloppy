@@ -10,7 +10,7 @@ Inspect two adjacent views before changing one. Identify the container, gutters,
 - Test one- and three-line titles, longer translations, errors, and missing data. Let the tallest item set the height when peers must match. Never crop names, errors, or prices for symmetry. For long lists with variable details, align summaries and allow expansion.
 
 ## Custom controls
-Give inputs, textareas, selects, checkboxes, radios, search, and buttons a coherent visual language. Share typography, radius, height, border, surface, spacing, focus, and icon alignment. Style native controls. Use accent-color where sufficient. Preserve a visible indicator in forced colors when replacing a dropdown arrow. Avoid recreating a native picker with divs. A custom combobox requires keyboard behavior, an accessible name, expanded state, active option, and Escape.
+Give inputs, textareas, selects, checkboxes, radios, search, and buttons a coherent visual language. Share typography, radius, height, border, surface, spacing, focus, and icon alignment. Style native controls. Use accent-color where sufficient. Style a select with `appearance: base-select` where supported and keep the native fallback. Let a textarea grow with `field-sizing: content` between a minimum and maximum height. Preserve a visible indicator in forced colors when replacing a dropdown arrow. Avoid recreating a native picker with divs. A custom combobox requires keyboard behavior, an accessible name, expanded state, active option, and Escape.
 
 Provide an associated visible label and appropriate name, type, autocomplete, and inputmode. Treat the placeholder as an example. Preserve password managers, autofill, selection, paste, screen readers, and Enter submission. Check empty, filled, hover, focus-visible, read-only, disabled, error, autofill, and pending states. Connect errors through aria-describedby and aria-invalid where applicable. Pair color with another signal. Keep border width stable on focus. Reserve room for icons and predictable messages.
 
@@ -18,6 +18,17 @@ Provide an associated visible label and appropriate name, type, autocomplete, an
 Full width addresses alignment. Focus zoom is a separate concern. On mobile, particularly iOS Safari, start with a computed font size of at least 16 CSS pixels for editable fields and selects. Avoid scaling them with transforms. Preserve manual zoom. Avoid maximum-scale=1 and user-scalable=no. Set width=device-width and initial-scale=1.
 
 Check that the on-screen keyboard leaves the field, error, and final action accessible. Scroll only as far as necessary. For a fixed bottom bar, reserve its height and safe-area-inset-bottom. Prefer normal flow if the bar obstructs the form. Test landscape, cutouts, and native date controls. Distinguish viewport emulation from testing on real iOS hardware.
+
+Make touch screens behave like a native app:
+- Wrap hover styles in `@media (hover: hover) and (pointer: fine)` so they do not stick after a tap.
+- Give pressed feedback on pointer down and set `touch-action: manipulation` on tappable controls. Remove `-webkit-tap-highlight-color` only where a custom pressed state replaces it.
+- Size app shells with `dvh` and a first-screen hero with `svh`, so the browser bar does not resize it while scrolling.
+- Set `overscroll-behavior: contain` on inner scroll areas. Use `none` on the page only when the app owns pull to refresh.
+- With `viewport-fit=cover`, pad edges with `env(safe-area-inset-*)`.
+- Use `touch-action: pan-y` on a horizontal carousel so vertical scrolling still works.
+- Apply `user-select: none` to controls a long press would select, never to content.
+- Provide a `theme-color` meta tag for each color scheme.
+- The iOS keyboard does not resize the layout. A fixed bottom bar ends up behind it. Keep the action in normal flow while typing, or position it from `visualViewport`.
 
 ## Adaptable CSS
 Apply these classes to the form container, field row, wrapping labels, and controls. Match project tokens. Share the action row and stack it when two labels no longer fit.

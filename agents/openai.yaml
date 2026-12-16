@@ -1,4 +1,4 @@
 interface:
   display_name: "unsloppy"
   short_description: "Semantic UI, visual direction, SEO, and video"
-  default_prompt: "Use $unsloppy to finish this interface, decide which motion helps, fix and retest each flow, and give me a verdict with evidence."
+  default_prompt: "Use $unsloppy to choose the simplest workflow for this project, implement it and verify the result."

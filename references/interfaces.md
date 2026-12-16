@@ -1,7 +1,7 @@
 # Interface direction
 
 ## Before the first sketch
-Apply these checks proactively. Honor explicit design decisions. Check the [purpose of existing controls](editing.md) before refining their appearance. Identify what the visitor wants to do, what they need to see, and what real material you have.
+Apply these checks proactively. Honor explicit design decisions. For a new look, start from the [visual direction](direction.md). Check the [purpose of existing controls](editing.md) before refining their appearance. Identify what the visitor wants to do, what they need to see, and what real material you have.
 
 Try the page without a promotional hero. Start a portfolio with identifiable work, a booking flow with availability, and a returning user’s workspace with the last relevant state. Keep a hero if it is the clearest demonstration, orientation, or action. Retain a meaningful heading even when visually understated.
 
@@ -14,6 +14,7 @@ Choose a distinctive detail from the product, voice, framing, or interaction. Tr
 ## Default editing pass
 - Start with the minimum orientation. Avoid stacking an eyebrow, headline, subtitle, paragraph, and button. Add a layer only if removing it loses meaning. Avoid repeating a navigation label across the entire page.
 - Delete paraphrased subtitles, announcements of visible content, unsupported adjectives, and commentary on the design. Replace “Explore our selection” or “Discover how” with the actual content or a precise action. Never expose the brief in the interface.
+- Write plain, direct sentences. Cut the habits of generated text: “it’s not X, it’s Y” reversals, aphorisms, triplets of adjectives, rhetorical questions and dramatic dashes. Describe the product as it is now. Leave earlier versions, removed features and “new and improved” notes to the changelog.
 - Question decorative arrows, numbering, dividers, icons, chips, and uppercase labels. Use tables for comparable attributes, lists for browsing titles, and cards when each object needs its own visual unit or actions.
 - Watch for habitual three-card groups, bento layouts, alternating text and images, oversized type, colored italic serif accents, purple glows, technical grids, and four equally weighted metrics. Change the hierarchy when the structure has no purpose. Avoid replacing one template with an editorial cliché.
 - Links must remain recognizable. Preserve focus, meaningful action labels, sorting direction, disclosure indicators, field labels, recovery instructions, prices, units, privacy details, and necessary warnings. Never hide essential information behind hover.
@@ -53,6 +54,6 @@ Apply [motion judgment](art.md) before choosing an effect. Use CSS for simple st
 Use nav, real links, and a disclosure button with aria-expanded and aria-controls. Synchronize visual and tab states. Support Escape and restore focus on keyboard dismissal. Trap focus and disable the background only for modal interactions. Check opening, reversing, choosing, closing, and navigating back. Test keyboard, touch, zoom, contrast, narrow screens, and desktop.
 
 ## Product interfaces
-Design around the next decision. For long-running AI tasks show the actual operation, how to cancel, and where the result will appear. Distinguish draft, approval, submission, and confirmation. Preserve input after errors and prevent duplicate submissions. Never fake progress.
+Design around the next decision. Write errors that say what happened, why, what was kept and how to continue, with a way out. Never blame the person or show internal jargon. For long-running AI tasks show the actual operation, how to cancel, and where the result will appear. Distinguish draft, approval, submission, and confirmation. Preserve input after errors and prevent duplicate submissions. Never fake progress.
 
 In Figma, inspect frames, components, variables, and states. Reuse production tokens and compare at equal dimensions. For Apps SDK widgets define the data contract and empty, partial, error, and success states before drawing. Keep secrets and validation on the server.

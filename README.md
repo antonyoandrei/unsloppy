@@ -57,7 +57,7 @@ The installable package includes the guides, examples, and three diagnostic scri
 
 | Task | References |
 | --- | --- |
-| Direction and copy | [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
+| Direction and copy | [Visual direction](references/direction.md) · [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
 | Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) · [State changes](references/transitions.md) |
 | Public websites | [SEO, GEO, and AEO](references/discovery.md) |
 | Motion and production | [Art direction](references/art.md) · [Interactive motion, drawing and loops](references/motion.md) · [Video](references/video.md) |
