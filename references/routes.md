@@ -21,6 +21,7 @@ Interpret the brief in its own language. Inspect the target, imports, lockfile, 
 | tween | Existing CreateJS scene needs chained object tweens | Reuse its timeline | TweenJS | [Motion](motion.md) | Restart without duplicate callbacks |
 | sample | A stream continuously changes the visual target | Sample latest target once per paint | Ola | [Motion](motion.md) | Reverse three times, keep actual values immediate |
 | interpolate | A bounded numeric transition needs explicit easing and progress | Pure interpolation function | Shifty | [Motion](motion.md) | Check endpoints and cancellation against the owning clock |
+| shader | Light, material or a data-driven field that CSS, SVG, video or a still cannot produce | CSS gradient, SVG filter or still image | [GLSL Studies](https://github.com/gokayfem/glsl-studies) | [Drawing](motion.md) | Compare with the still fallback, pause offscreen and measure frame time on a modest laptop |
 | editor | People select, move or transform many objects | DOM or SVG handles | Konva | [Input](motion.md) | Zoom, resize, undo and compare exported coordinates |
 | drawing | A procedural 2D scene needs interchangeable renderers | Inline SVG or Canvas | Two.js | [Drawing](motion.md) | Check labels and hit areas at two pixel densities |
 | viewer | Inspect an existing model interactively in a document | Accessible still and controls | LUME | [Spatial](motion.md) | Check reset, touch scroll and graphics failure |

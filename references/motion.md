@@ -26,9 +26,22 @@ This is a snapshot of browser-exposed animations. It cannot see future effects, 
 - **Vector diagrams** · [Two.js](https://github.com/jonobr1/two.js). Choose SVG when labels and individual elements need direct interaction, or canvas for dense redraws. Keep hit regions aligned after resize. Redraw only while the scene changes and stop loops offscreen. Pair meaningful graphics with readable text or a table.
 - **Spatial views** · [LUME](https://github.com/lume/lume). Use depth to inspect a product, compare fit or reveal an occluded part. Keep controls in the document. Provide a reset view and an informative still when graphics fail. Test touch scrolling beside the scene, pixel density, reduced motion and resource cleanup. Skip a spinning object whose only role is to fill space.
 
+- **Shaders** · [GLSL Studies](https://github.com/gokayfem/glsl-studies) as a reference for procedural materials. Use a shader for light, material or a field driven by data that CSS, SVG, video or a still image cannot produce. Never use one as decoration behind body text. Try a CSS gradient, an SVG filter or an image first.
+  - Show a still of the same composition before the first frame, under reduced motion and when WebGL2 is unavailable. Handle `webglcontextlost` and restore the still.
+  - Pause when the canvas leaves the viewport or the tab is hidden. Cap the pixel ratio at 2 and lower it before cutting the effect.
+  - Drive everything from one time value in seconds and seed every random value, so a frame can be sought and recorded again.
+  - Fade detail thinner than about a pixel as it shrinks on screen instead of letting it shimmer. Add a little dither to smooth gradients.
+  - Keep text over a moving field on a solid backing and check its contrast on the brightest frame.
+  - To find a problem, render a diagnostic view, change one thing and compare the same frame. Measure frame time at delivery size on a modest laptop, not only on the development machine.
+
 ## Directed video and loops
 
 Follow [video direction](video.md) for framing, pacing and sound. Before a full render, capture five or six key frames, inspect them against the [direction values](direction.md) and fix what you see. Check the arithmetic of the layout too: cells, gaps and the final resolution must add up. Verify the exported file at its delivery size.
+
+- Render by frame index, never in real time. Derive every value from the frame number and frame rate so a re-render produces the same file.
+- Make frame zero work on its own, because feeds and players show it before playback.
+- For a loop, drive periodic motion with whole multiples of the loop length. Check that position and speed match at the seam. A wrapped clock alone leaves a jump in anything that travels.
+- Apply color correction, tone mapping and output encoding once. Compare the export with a frame from the source to catch a washed-out or doubled conversion.
 
 - **Product film** · [Remotion](https://github.com/remotion-dev/remotion). Derive each shot from a frame and explicit inputs. Seek to the same frame twice, including backwards, and compare the product state, caption and camera. Test a long translation and late media before rendering the full piece.
 - **Explainers** · [Motion Canvas](https://github.com/motion-canvas/motion-canvas) and [Manim](https://github.com/ManimCommunity/manim). Mark the exact spoken word or action that motivates each reveal. Preserve object identity between steps. Lock chart scales while comparing values, include units and sources, and keep decreases visible. Never invent growth to illustrate a result. Hold the final diagram long enough to read without sound.

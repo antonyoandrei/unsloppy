@@ -26,7 +26,7 @@ test('retain native exits and distinct specialist choices', () => {
   assert.deepEqual(candidates, {
     static: 'None', resize: 'None', return: 'Motion', gesture: 'Motion',
     sequence: 'Anime.js', tween: 'TweenJS', sample: 'Ola', interpolate: 'Shifty',
-    editor: 'Konva', drawing: 'Two.js', viewer: 'LUME', model: 'Blender',
+    shader: 'GLSL Studies', editor: 'Konva', drawing: 'Two.js', viewer: 'LUME', model: 'Blender',
     film: 'Remotion', explain: 'Motion Canvas', math: 'Manim',
     playback: 'Lottie Web', gif: 'gifenc'
   })

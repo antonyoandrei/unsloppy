@@ -13,6 +13,7 @@ Prefer existing project tools. Check availability, permission, cost, and compati
 9. [whisper](https://github.com/openai/whisper) — Check the model and FFmpeg locally. Match the recording language and verify names, silence, and SRT timing on a short sample.
 10. [openai-apps-sdk-examples](https://github.com/openai/openai-apps-sdk-examples) — Identify the MCP server, tool schema, structuredContent, and UI resource. Validate inputs and test loading, empty, error, and resume states.
 11. [remotion](https://github.com/remotion-dev/remotion) — Separate data, scenes, and export. Render reproducibly from frame positions.
+12. [glsl-studies](https://github.com/gokayfem/glsl-studies) — Study procedural materials in WebGL2. Adapt the technique to the project and keep a still fallback.
 
 ## Capabilities the host may offer
 Use these only when the agent already exposes them and the task needs them.
