@@ -34,6 +34,18 @@ Unsloppy reports which problems it found, what it removed, added or improved for
 
 > Turn these screenshots into a 15-second vertical demo. Open with the result and make the edit clear with the sound off.
 
+### How long a full pass takes
+
+Measured on a static site with 8 page templates and 51 pages, finished in one pass from the same starting copy. Each run found and fixed the keyboard focus, layout shifts, clipped hover effects, page navigation, the header balance and one visual improvement.
+
+| Agent | Time | Notes |
+| --- | --- | --- |
+| Claude Sonnet with the site runner and its patch | about 5 to 6 minutes | Recommended for finishing a site. The runner gives exact fixes, so a faster model does not lose precision. |
+| Claude Opus with the site runner and its patch | about 9 to 13 minutes | Similar result. Useful when the pass also needs a redesign or larger judgment calls. |
+| Any agent without the site runner | 20 to 30 minutes | It writes its own test scripts and misses more defects. |
+
+Times depend on the size of the site, the machine and how many defects there are. Ask for a faster model for a finishing pass when your agent lets you choose one.
+
 <details>
 <summary>Manual installation</summary>
 
@@ -57,7 +69,7 @@ The installable package includes the guides, examples, and three diagnostic scri
 
 | Task | References |
 | --- | --- |
-| Direction and copy | [Visual direction](references/direction.md) · [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
+| Direction and copy | [Visual direction](references/direction.md) · [House taste](references/taste.md) · [Interfaces](references/interfaces.md) · [Editing](references/editing.md) |
 | Implementation | [Components](references/components.md) · [Layout](references/layout.md) · [Stability](references/stability.md) · [State changes](references/transitions.md) |
 | Public websites | [SEO, GEO, and AEO](references/discovery.md) |
 | Motion and production | [Art direction](references/art.md) · [Interactive motion, drawing and loops](references/motion.md) · [Video](references/video.md) |
@@ -83,6 +95,10 @@ auditPage({ publicPage: false })
 Use `aligned` to compare two visible elements that should share the same left and right edges, even across different parents. For example, `auditLayout({ aligned: [[".fields", ".actions"]] })` checks the field group against its action row.
 
 Each peers selector groups controls that should have equal heights. Each fill selector identifies elements that should span their parent’s inner width. Call auditPage() without arguments to include public indexing checks. For a change inside a dialog, use [audit-transition.js](scripts/audit-transition.js) and the [frame sampling guide](references/transitions.md) to compare the live region, its neighbors, and the scroll area in both directions. For a photo that opens into a detail view, [check the return](references/transitions.md) with auditReturn(). It measures how closely the moving image meets its thumbnail and catches a snap after the dialog disappears.
+
+To check a whole site that you can serve locally, run `node scripts/check-site.mjs http://localhost:3000/` with playwright-core and Chrome installed. It reports per page and size, and writes `unsloppy-check/report.json`, screenshots and, for findings with one mechanical fix, `patch.css` to append to your stylesheet after review.
+
+To find hover and focus effects that a container cuts off, call `hoverTargets()` from the layout script, hover or focus each element for real, then call `auditClip(element)`. A lifted chip inside a scrolling filter row is the typical case.
 
 While an effect is running, use `auditMotion()` from the same script to find competing properties, delayed reveals, continuous loops and travel under reduced motion. The [motion guide](references/motion.md) explains how to check each finding before changing anything.
 

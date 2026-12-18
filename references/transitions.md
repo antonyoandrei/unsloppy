@@ -96,3 +96,14 @@ The gap is the largest difference in CSS pixels between corresponding edges of t
 - **missed-target**, **jump**, **interrupted**, **handoff-shift** or **missing-destination** require investigation. A fade alone cannot pass for a visible shared return. **unsettled**, **inconclusive** and **review-reduced-motion** need a longer or clearer recording, or a motion fix. Never count them as a pass.
 - Recompute the visible photo and the destination just before closing. Account for object fit, scroll clipping, hover, press scale, sticky headers, viewport changes and moving ancestors. Reverse from the current frame if interrupted. Keep one visible image throughout the transfer and restore the original immediately at handoff. Reuse the path and timing in both directions. If the origin is gone or fully hidden, use a short local fallback and restore focus to a useful control. Do not scroll the page to manufacture a target.
 - Retest the original failure on the delivered version and add a regression case for the underlying pattern. Include any untested exit in the verdict.
+
+## Navigation that swaps pages in place
+When a script fetches the next page and swaps its content instead of a full load:
+
+- Let the last click win. Give each navigation a number and drop any result that arrives after a newer one started. Never ignore clicks while a page loads.
+- Keep the current page visible until the next one is ready, or replace it with a skeleton of the next page after about 300 ms. Never leave an empty main area with only the header.
+- Save the scroll position in the current history entry before leaving, set `history.scrollRestoration = 'manual'`, and restore that position on Back. Return focus to the item that was opened when it still exists.
+- On arrival, move focus to the new main heading or announce the page title, so keyboard and screen reader users know the page changed.
+- Fall back to a normal page load when the request fails.
+
+Test a slow response, two quick clicks on different links, Back after scrolling deep into a list and opening an item, and Back after a filter.

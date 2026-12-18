@@ -74,4 +74,10 @@ function stabilize(wrapper, axis = 'height') {
 
 For loading, render the real component with placeholder content instead of a separate skeleton, so lines, media ratios and actions match the result and nothing moves when data arrives.
 
+When a filter or sort changes a list in place, give the change a visible acknowledgement even if the data is already on the page. A short shimmer over the real items for about 300 to 450 ms works: draw it with a pseudo-element over each item, hide the item's content meanwhile and keep its box, so no geometry changes. Show it on the first render of the list too. Skip it under reduced motion and cancel its timer when the page or the filter changes again.
+
+Give a filtered list a minimum height, such as `min-block-size: 75svh`, so the footer does not jump up when the results shrink to one or none.
+
+Avoid `content-visibility: auto` on months, rows or the footer of a page that is only a few screens long. Its estimated `contain-intrinsic-size` differs from the real height, so the scrollbar and the footer move while the reader scrolls. Keep it for very long pages, with a measured size and the `auto` keyword so the browser remembers the real one.
+
 Attach the observer before updating the list and preserve both nodes. Call the returned cleanup function on unmount. The underlying size stays automatic. Use a box free of transforms, collapsed margins, or constraints that change the final measurement. Keep floating menus and focus rings clear of the clipped area. For moving rows, preserve stable keys, animate positions with the project’s existing mechanism, and fade outgoing states without duplicating accessible controls. Disable interpolation during continuous dragging if resizing lags.

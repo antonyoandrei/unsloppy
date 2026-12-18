@@ -10,6 +10,7 @@
   "scripts/audit-layout.js",
   "scripts/audit-page.js",
   "scripts/audit-transition.js",
+  "scripts/check-site.mjs",
   "references/art.md",
   "references/completion.md",
   "references/components.md",
@@ -22,6 +23,7 @@
   "references/onboarding.md",
   "references/routes.md",
   "references/stability.md",
+  "references/taste.md",
   "references/tools.md",
   "references/transitions.md",
   "references/video.md"
